@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base: #f3f4f6;
+    --bg-card: #ffffff;
+    --text-main: #111827;
+    --text-muted: #6b7280;
+    --border-subtle: #e5e7eb;
+    --accent-primary: #10b981; 
+  }
+  .dark {
+    --bg-base: #09090b;
+    --bg-card: #18181b;
+    --text-main: #ffffff;
+    --text-muted: #a1a1aa;
+    --border-subtle: #27272a;
+  }
+  * {
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-main);
+    overflow: hidden;
+    overscroll-behavior: none;
+    height: 100dvh;
+    width: 100vw;
+    margin: 0;
+    padding: 0;
+  }
+}

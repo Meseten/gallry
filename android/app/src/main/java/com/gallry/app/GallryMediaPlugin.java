@@ -1,0 +1,178 @@
+package com.gallry.app;
+
+import android.Manifest;
+import android.app.Activity;
+import android.app.PendingIntent;
+import android.content.ContentUris;
+import android.database.Cursor;
+import android.net.Uri;
+import android.os.Build;
+import android.provider.MediaStore;
+
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.IntentSenderRequest;
+import androidx.activity.result.contract.ActivityResultContracts;
+
+import com.getcapacitor.JSArray;
+import com.getcapacitor.JSObject;
+import com.getcapacitor.Plugin;
+import com.getcapacitor.PluginCall;
+import com.getcapacitor.PluginMethod;
+import com.getcapacitor.annotation.CapacitorPlugin;
+import com.getcapacitor.annotation.Permission;
+import com.getcapacitor.annotation.PermissionCallback;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@SuppressWarnings("unused")
+@CapacitorPlugin(
+        name = "GallryMedia",
+        permissions = {
+                @Permission(
+                        alias = "storage",
+                        strings = { Manifest.permission.READ_EXTERNAL_STORAGE, Manifest.permission.WRITE_EXTERNAL_STORAGE }
+                ),
+                @Permission(
+                        alias = "media",
+                        strings = { Manifest.permission.READ_MEDIA_IMAGES, Manifest.permission.READ_MEDIA_VIDEO }
+                )
+        }
+)
+public class GallryMediaPlugin extends Plugin {
+
+    private ActivityResultLauncher<IntentSenderRequest> mediaActionLauncher;
+    private String savedCallbackId;
+
+    @Override
+    public void load() {
+        mediaActionLauncher = bridge.registerForActivityResult(
+                new ActivityResultContracts.StartIntentSenderForResult(),
+                result -> {
+                    if (savedCallbackId == null) return;
+                    PluginCall call = bridge.getSavedCall(savedCallbackId);
+                    if (call != null) {
+                        if (result.getResultCode() == Activity.RESULT_OK) {
+                            call.resolve();
+                        } else {
+                            call.reject("Deletion denied by user or OS");
+                        }
+                        bridge.releaseCall(call);
+                    }
+                    savedCallbackId = null;
+                }
+        );
+    }
+
+    @PluginMethod
+    public void requestStoragePermissions(PluginCall call) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            requestPermissionForAlias("media", call, "permissionsCallback");
+        } else {
+            requestPermissionForAlias("storage", call, "permissionsCallback");
+        }
+    }
+
+    @PermissionCallback
+    private void permissionsCallback(PluginCall call) {
+        if (getPermissionState("storage") == com.getcapacitor.PermissionState.GRANTED ||
+                getPermissionState("media") == com.getcapacitor.PermissionState.GRANTED) {
+            call.resolve();
+        } else {
+            call.reject("Storage permission is required to load media");
+        }
+    }
+
+    @PluginMethod
+    public void loadMedia(PluginCall call) {
+        JSArray mediaArray = new JSArray();
+        String[] projection = {
+                MediaStore.MediaColumns._ID,
+                MediaStore.MediaColumns.DATA,
+                MediaStore.MediaColumns.SIZE,
+                MediaStore.MediaColumns.DATE_MODIFIED,
+                MediaStore.MediaColumns.MIME_TYPE,
+                MediaStore.MediaColumns.BUCKET_DISPLAY_NAME,
+                MediaStore.Files.FileColumns.MEDIA_TYPE
+        };
+
+        Uri queryUri = MediaStore.Files.getContentUri("external");
+        String selection = MediaStore.Files.FileColumns.MEDIA_TYPE + "=" + MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE + " OR " +
+                MediaStore.Files.FileColumns.MEDIA_TYPE + "=" + MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO;
+
+        try (Cursor cursor = getContext().getContentResolver().query(queryUri, projection, selection, null, MediaStore.MediaColumns.DATE_MODIFIED + " DESC")) {
+            if (cursor != null) {
+                int idCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID);
+                int dataCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATA);
+                int sizeCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.SIZE);
+                int dateCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATE_MODIFIED);
+                int mimeCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.MIME_TYPE);
+                int bucketCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.BUCKET_DISPLAY_NAME);
+                int mediaTypeCol = cursor.getColumnIndexOrThrow(MediaStore.Files.FileColumns.MEDIA_TYPE);
+
+                while (cursor.moveToNext()) {
+                    long id = cursor.getLong(idCol);
+                    String mimeType = cursor.getString(mimeCol);
+                    int mediaType = cursor.getInt(mediaTypeCol);
+
+                    Uri itemUri;
+                    if (mediaType == MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO) {
+                        itemUri = ContentUris.withAppendedId(MediaStore.Video.Media.EXTERNAL_CONTENT_URI, id);
+                    } else {
+                        itemUri = ContentUris.withAppendedId(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id);
+                    }
+
+                    JSObject item = new JSObject();
+                    item.put("id", String.valueOf(id));
+                    item.put("nativeUri", itemUri.toString());
+                    item.put("path", cursor.getString(dataCol));
+                    item.put("size", cursor.getLong(sizeCol));
+                    item.put("lastModified", cursor.getLong(dateCol) * 1000);
+                    item.put("type", mimeType != null && mimeType.startsWith("video") ? "video" : "image");
+                    item.put("album", cursor.getString(bucketCol) != null ? cursor.getString(bucketCol) : "Camera");
+                    mediaArray.put(item);
+                }
+            }
+            JSObject result = new JSObject();
+            result.put("media", mediaArray);
+            call.resolve(result);
+        } catch (Exception e) {
+            call.reject("Failed to query MediaStore", e);
+        }
+    }
+
+    @PluginMethod
+    public void batchTrash(PluginCall call) {
+        bridge.executeOnMainThread(() -> {
+            try {
+                JSArray uris = call.getArray("uris");
+                List<Uri> uriList = new ArrayList<>();
+                if (uris != null) {
+                    for (int i = 0; i < uris.length(); i++) {
+                        uriList.add(Uri.parse(uris.getString(i)));
+                    }
+                }
+
+                if (uriList.isEmpty()) {
+                    call.resolve();
+                    return;
+                }
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    PendingIntent trashIntent = MediaStore.createTrashRequest(getContext().getContentResolver(), uriList, true);
+                    bridge.saveCall(call);
+                    savedCallbackId = call.getCallbackId();
+                    IntentSenderRequest request = new IntentSenderRequest.Builder(trashIntent.getIntentSender()).build();
+                    mediaActionLauncher.launch(request);
+                } else {
+                    for (Uri uri : uriList) {
+                        getContext().getContentResolver().delete(uri, null, null);
+                    }
+                    call.resolve();
+                }
+            } catch (Exception e) {
+                call.reject("Failed to delete items: " + e.getMessage(), e);
+            }
+        });
+    }
+}
