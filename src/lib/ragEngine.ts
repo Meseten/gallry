@@ -1,19 +1,29 @@
 import type { AppMediaItem } from '../hooks/useUniversalGallery';
 import type { ProcessedMediaMeta } from '../workers/mediaProcessor.worker';
 
+export type RagieCommandType = 'SEARCH' | 'TRASH_INTENT' | 'STAR_INTENT' | 'VAULT_INTENT' | 'STATS_INTENT' | 'CLEAR_MEMORY';
+
 export interface ChatMessage {
   id: string;
   sender: 'user' | 'assistant';
   text: string;
   timestamp: number;
   matches?: AppMediaItem[];
+  executableCommand?: {
+    type: RagieCommandType;
+    targetItems: AppMediaItem[];
+  };
 }
 
 interface MediaDocument {
   item: AppMediaItem;
   tokens: Set<string>;
-  month: string;
-  year: string;
+  timestamp: number;
+  exactDateString: string;
+  day: number;
+  monthIndex: number;
+  monthName: string;
+  year: number;
   dayOfWeek: string;
   timeOfDay: string;
   isDuplicate: boolean;
@@ -21,24 +31,68 @@ interface MediaDocument {
 }
 
 const MONTHS = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+const MONTH_SHORT = ['jan', 'feb', 'mar', 'apr', 'may', 'jun', 'jul', 'aug', 'sep', 'oct', 'nov', 'dec'];
 const DAYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
 const COLOR_KEYWORDS = ['red', 'blue', 'green', 'yellow', 'orange', 'purple', 'pink', 'black', 'white', 'gray', 'dark', 'bright', 'warm', 'cold', 'cyan', 'gold'];
 
-// Conversational Intent Triggers
-const FOLLOW_UP_KEYWORDS = ['these', 'those', 'them', 'only', 'filter', 'what', 'about', 'from'];
-const IGNORE_WORDS = ['find', 'show', 'me', 'the', 'pictures', 'photos', 'videos', 'of', 'in', 'that', 'are', 'a', 'an'];
+const GREETINGS = ['hi', 'hello', 'hey', 'good morning', 'good afternoon', 'good evening', 'sup', 'yo', 'who are you', 'what can you do', 'help'];
+const TRASH_TRIGGER_WORDS = ['trash', 'delete', 'remove', 'clean', 'erase', 'destroy'];
+const STAR_TRIGGER_WORDS = ['favorite', 'star', 'heart', 'save', 'bookmark'];
+const VAULT_TRIGGER_WORDS = ['vault', 'lock', 'hide', 'encrypt', 'secure'];
+const STATS_TRIGGER_WORDS = ['stats', 'statistics', 'storage', 'space', 'memory', 'usage', 'analytics', 'how many'];
+const FOLLOW_UP_KEYWORDS = ['these', 'those', 'them', 'only', 'filter', 'what about', 'from those', 'and'];
+const IGNORE_WORDS = ['find', 'show', 'me', 'the', 'pictures', 'photos', 'videos', 'of', 'in', 'that', 'are', 'a', 'an', 'files', 'please', 'all', 'look', 'for'];
+
+// Intelligent Fuzzy String Comparison
+function levenshteinDistance(a: string, b: string): number {
+  const matrix = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+  for (let i = 0; i <= a.length; i++) matrix[i][0] = i;
+  for (let j = 0; j <= b.length; j++) matrix[0][j] = j;
+
+  for (let i = 1; i <= a.length; i++) {
+    for (let j = 1; j <= b.length; j++) {
+      const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+      matrix[i][j] = Math.min(
+        matrix[i - 1][j] + 1,
+        matrix[i][j - 1] + 1,
+        matrix[i - 1][j - 1] + cost
+      );
+    }
+  }
+  return matrix[a.length][b.length];
+}
+
+function isFuzzyMatch(word: string, target: string): boolean {
+  // 1. Exact match is always true
+  if (word === target) return true;
+  
+  // 2. Strict lockdown for tiny words (prevents profanity/gibberish hallucinations)
+  if (word.length <= 3 || target.length <= 3) return false;
+  
+  // 3. Substring match (e.g. user types "screen", target is "screenshot")
+  if (target.includes(word)) return true;
+
+  // 4. Dynamic Typo Tolerance based on word length
+  const distance = levenshteinDistance(word, target);
+  if (word.length <= 5) return distance <= 1; // e.g. "blak" -> "black" (1 typo allowed)
+  if (word.length <= 8) return distance <= 2; // e.g. "screnshot" -> "screenshot" (2 typos allowed)
+  return distance <= 3;
+}
 
 export class LocalRAGEngine {
   private documents: MediaDocument[] = [];
-  private conversationalMemory: MediaDocument[] = []; // Stores context between messages
+  private conversationalMemory: MediaDocument[] = [];
 
   public indexLibrary(items: AppMediaItem[], metaDataMap: Record<string, ProcessedMediaMeta>) {
     this.documents = items.map(item => {
       const date = new Date(item.lastModified);
       const hour = date.getHours();
-      const month = MONTHS[date.getMonth()];
-      const year = date.getFullYear().toString();
+      const day = date.getDate();
+      const monthIndex = date.getMonth();
+      const monthName = MONTHS[monthIndex];
+      const year = date.getFullYear();
       const dayOfWeek = DAYS[date.getDay()];
+      const exactDateString = `${monthName} ${day} ${year}`;
 
       let timeOfDay = 'night';
       if (hour >= 5 && hour < 12) timeOfDay = 'morning';
@@ -47,16 +101,18 @@ export class LocalRAGEngine {
 
       const albumTokens = item.album.toLowerCase().split(/[\s_-]+/);
       const idTokens = item.id.toLowerCase().split(/[\s_.-]+/);
-      
       const meta = metaDataMap[item.id];
 
       const tokens = new Set<string>([
         item.type,
         item.album.toLowerCase(),
-        month,
-        year,
+        monthName,
+        MONTH_SHORT[monthIndex],
+        year.toString(),
         dayOfWeek,
         timeOfDay,
+        day.toString(),
+        exactDateString,
         ...albumTokens,
         ...idTokens,
         item.size > 5 * 1024 * 1024 ? 'large' : 'small',
@@ -67,81 +123,204 @@ export class LocalRAGEngine {
       if (meta?.isDuplicate) tokens.add('duplicate');
       if (meta?.isBurst) tokens.add('burst');
 
-      return { item, tokens, month, year, dayOfWeek, timeOfDay, isDuplicate: !!meta?.isDuplicate, isBurst: !!meta?.isBurst };
+      return {
+        item,
+        tokens,
+        timestamp: item.lastModified,
+        exactDateString,
+        day,
+        monthIndex,
+        monthName,
+        year,
+        dayOfWeek,
+        timeOfDay,
+        isDuplicate: !!meta?.isDuplicate,
+        isBurst: !!meta?.isBurst,
+      };
     });
   }
 
-  public query(userInput: string): { reply: string; matches: AppMediaItem[] } {
-    const rawTokens = userInput.toLowerCase().split(/[\s,?.!]+/).filter(Boolean);
-    
+  // Parses relative date ranges (today, yesterday, last week, 3 days ago)
+  private parseTemporalRange(input: string): { start?: number; end?: number } | null {
+    const now = Date.now();
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    if (input.includes('today')) {
+      const start = new Date().setHours(0, 0, 0, 0);
+      return { start, end: now };
+    }
+    if (input.includes('yesterday')) {
+      const start = new Date(now - DAY_MS).setHours(0, 0, 0, 0);
+      const end = new Date(now - DAY_MS).setHours(23, 59, 59, 999);
+      return { start, end };
+    }
+    if (input.includes('this week')) {
+      const start = now - 7 * DAY_MS;
+      return { start, end: now };
+    }
+    if (input.includes('last week')) {
+      const start = now - 14 * DAY_MS;
+      const end = now - 7 * DAY_MS;
+      return { start, end };
+    }
+    if (input.includes('this month')) {
+      const start = new Date(new Date().getFullYear(), new Date().getMonth(), 1).getTime();
+      return { start, end: now };
+    }
+    if (input.includes('last month')) {
+      const start = new Date(new Date().getFullYear(), new Date().getMonth() - 1, 1).getTime();
+      const end = new Date(new Date().getFullYear(), new Date().getMonth(), 0).getTime();
+      return { start, end };
+    }
+
+    const daysAgoMatch = input.match(/(\d+)\s+days?\s+ago/);
+    if (daysAgoMatch) {
+      const days = parseInt(daysAgoMatch[1], 10);
+      const start = new Date(now - days * DAY_MS).setHours(0, 0, 0, 0);
+      const end = new Date(now - days * DAY_MS).setHours(23, 59, 59, 999);
+      return { start, end };
+    }
+
+    return null;
+  }
+
+  public query(userInput: string): { reply: string; matches: AppMediaItem[]; executableCommand?: { type: RagieCommandType; targetItems: AppMediaItem[] } } {
+    const rawInput = userInput.trim().toLowerCase();
+    const rawTokens = rawInput.split(/[\s,?.!]+/).filter(Boolean);
+
     if (!rawTokens.length || !this.documents.length) {
-      return { reply: 'Your media library is empty or no query was entered.', matches: [] };
+      return { reply: 'Your library is empty. Select a device folder to begin.', matches: [] };
     }
 
-    // 1. Check for manual reset command
-    if (rawTokens.includes('clear') || rawTokens.includes('reset') || (rawTokens.includes('start') && rawTokens.includes('over'))) {
+    if (rawTokens.includes('clear') || rawTokens.includes('reset') || rawInput.includes('start over')) {
       this.conversationalMemory = [];
-      return { reply: 'Context cleared. What are we looking for next?', matches: [] };
+      return { reply: 'Context reset. What would you like me to find?', matches: [] };
     }
 
-    // 2. Detect Conversational Intent (Is the user filtering previous results?)
+    // Capture Stats/Analytics Intent
+    if (STATS_TRIGGER_WORDS.some(w => rawInput.includes(w)) && !rawInput.includes('photo') && !rawInput.includes('video')) {
+      return {
+        reply: `You currently have ${this.documents.length} media items indexed. Opening your Intelligence Dashboard now.`,
+        matches: [],
+        executableCommand: { type: 'STATS_INTENT', targetItems: [] }
+      };
+    }
+
+    // Command Intent Interception
+    const isActionTrash = TRASH_TRIGGER_WORDS.some(w => rawTokens.includes(w));
+    const isActionStar = STAR_TRIGGER_WORDS.some(w => rawTokens.includes(w));
+    const isActionVault = VAULT_TRIGGER_WORDS.some(w => rawTokens.includes(w));
+
+    if ((isActionTrash || isActionStar || isActionVault) && this.conversationalMemory.length > 0 && (rawTokens.includes('these') || rawTokens.includes('them') || rawTokens.includes('those') || rawTokens.includes('all') || rawTokens.length <= 3)) {
+      const targetItems = this.conversationalMemory.map(d => d.item);
+      const actionType = isActionTrash ? 'TRASH_INTENT' : isActionStar ? 'STAR_INTENT' : 'VAULT_INTENT';
+      const verb = isActionTrash ? 'delete' : isActionStar ? 'favorite' : 'vault';
+      return {
+        reply: `Staged ${targetItems.length} items from your previous search to ${verb}. Tap below to confirm.`,
+        matches: targetItems,
+        executableCommand: { type: actionType, targetItems }
+      };
+    }
+
     const isFollowUp = this.conversationalMemory.length > 0 && rawTokens.some(token => FOLLOW_UP_KEYWORDS.includes(token));
-    
-    // 3. Select the search pool (Search everything, or filter previous results)
     const searchPool = isFollowUp ? this.conversationalMemory : this.documents;
+    const timeRange = this.parseTemporalRange(rawInput);
 
-    // 4. Score the documents
-    const matchedDocs = searchPool.map(doc => {
+    const scoredDocs = searchPool.map(doc => {
       let score = 0;
-      let newMatches = 0;
+      let matchedAttributes = 0;
 
-      for (const token of rawTokens) {
-        if (FOLLOW_UP_KEYWORDS.includes(token) || IGNORE_WORDS.includes(token)) continue;
-
-        let matched = false;
-        if (doc.tokens.has(token)) { score += 3; matched = true; }
-        if (doc.item.album.toLowerCase().includes(token)) { score += 4; matched = true; }
-        if (doc.month === token || doc.year === token) { score += 2; matched = true; }
-        if (doc.timeOfDay === token || doc.dayOfWeek === token) { score += 2; matched = true; }
-        if (token === 'duplicate' && doc.isDuplicate) { score += 5; matched = true; }
-        if (token === 'burst' && doc.isBurst) { score += 5; matched = true; }
-        if (COLOR_KEYWORDS.includes(token) && doc.tokens.has(token)) { score += 4; matched = true; }
-
-        if (matched) newMatches++;
+      // 1. Time Range Verification
+      if (timeRange) {
+        if (timeRange.start && timeRange.end && doc.timestamp >= timeRange.start && doc.timestamp <= timeRange.end) {
+          score += 40;
+          matchedAttributes++;
+        }
       }
-      return { doc, score, newMatches };
+
+      // 2. Exact Date String Match
+      if (rawInput.includes(doc.exactDateString.toLowerCase())) {
+        score += 50;
+        matchedAttributes += 2;
+      }
+
+      // 3. Month & Year Verification
+      for (let i = 0; i < MONTHS.length; i++) {
+        if (rawTokens.includes(MONTHS[i]) && rawTokens.includes(doc.year.toString())) {
+          if (doc.monthIndex === i && doc.year === parseInt(doc.year.toString(), 10)) {
+            score += 30;
+            matchedAttributes += 2;
+          }
+        }
+      }
+
+      // 4. Token & Smart Fuzzy Matching
+      for (const token of rawTokens) {
+        if (FOLLOW_UP_KEYWORDS.includes(token) || TRASH_TRIGGER_WORDS.includes(token) || STAR_TRIGGER_WORDS.includes(token) || VAULT_TRIGGER_WORDS.includes(token) || IGNORE_WORDS.includes(token) || GREETINGS.includes(token)) continue;
+
+        if (COLOR_KEYWORDS.includes(token) && doc.tokens.has(token)) {
+          score += 15;
+          matchedAttributes++;
+          continue;
+        }
+
+        if (doc.tokens.has(token)) {
+          score += 6;
+          matchedAttributes++;
+        } else {
+          for (const docToken of doc.tokens) {
+            if (isFuzzyMatch(token, docToken)) {
+              score += 4;
+              matchedAttributes++;
+              break;
+            }
+          }
+        }
+      }
+
+      return { doc, score, matchedAttributes };
     });
 
-    // 5. Filter logic based on intent
-    const filteredDocs = matchedDocs.filter(d => isFollowUp ? d.newMatches > 0 : d.score > 0);
-    filteredDocs.sort((a, b) => b.score - a.score);
-    
-    const topMatches = filteredDocs.slice(0, 12).map(d => d.doc);
+    const results = scoredDocs
+      .filter(d => d.score > 0 && d.matchedAttributes > 0)
+      .sort((a, b) => b.score - a.score)
+      .map(d => d.doc);
 
-    // 6. Generate Contextual Reply
-    if (!topMatches.length) {
-      this.conversationalMemory = []; // Reset memory if a dead end is reached
+    if (!results.length) {
+      if (isFollowUp) {
+        return {
+          reply: `No files in the current selection matched "${userInput}". Kept previous context.`,
+          matches: this.conversationalMemory.map(d => d.item),
+        };
+      }
+      this.conversationalMemory = [];
       return {
-        reply: isFollowUp 
-          ? `None of those matched "${userInput}". I've cleared the context. Let's start a new search.`
-          : `I searched through ${this.documents.length} files but found no matches for "${userInput}".`,
+        reply: `Ragie found 0 files matching "${userInput}". Try searching by folder name, month, exact date, or color.`,
         matches: [],
       };
     }
 
-    // 7. Update Memory for the next turn
-    this.conversationalMemory = topMatches;
+    this.conversationalMemory = results;
+    const count = results.length;
+    const plural = count === 1 ? 'file' : 'files';
 
-    const count = topMatches.length;
-    const isSingular = count === 1;
-    
-    let reply = "";
+    let reply = '';
     if (isFollowUp) {
-      reply = `Filtered down to ${count} ${isSingular ? 'file' : 'files'}.`;
+      reply = `Filtered previous results down to ${count} ${plural}.`;
     } else {
-      reply = `Found ${count} ${isSingular ? 'file' : 'files'} matching your request.`;
+      const albumsFound = Array.from(new Set(results.map(r => r.item.album))).slice(0, 3).join(', ');
+      reply = `Located ${count} ${plural} across ${albumsFound}.`;
     }
 
-    return { reply, matches: topMatches.map(d => d.item) };
+    let executableCommand: { type: RagieCommandType; targetItems: AppMediaItem[] } | undefined;
+    if (isActionTrash) executableCommand = { type: 'TRASH_INTENT', targetItems: results.map(d => d.item) };
+    else if (isActionStar) executableCommand = { type: 'STAR_INTENT', targetItems: results.map(d => d.item) };
+    else if (isActionVault) executableCommand = { type: 'VAULT_INTENT', targetItems: results.map(d => d.item) };
+
+    return {
+      reply,
+      matches: results.map(d => d.item),
+      executableCommand,
+    };
   }
 }

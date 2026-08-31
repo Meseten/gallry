@@ -1,20 +1,31 @@
 import React, { useState, useRef, useEffect } from 'react';
 import type { AppMediaItem } from '../hooks/useUniversalGallery';
 import type { ChatMessage, LocalRAGEngine } from '../lib/ragEngine';
-import { Send, Bot, User, Sparkles, Image as ImageIcon } from 'lucide-react';
+import { Send, Bot, User, Sparkles, Trash2, Star, Lock, RotateCcw, Image as ImageIcon } from 'lucide-react';
 
 interface ChatbotRAGProps {
   ragEngine: LocalRAGEngine;
   onSelectMedia: (item: AppMediaItem) => void;
+  onExecuteBatchTrash: (items: AppMediaItem[]) => void;
+  onExecuteBatchStar: (items: AppMediaItem[]) => void;
+  onExecuteBatchVault: (items: AppMediaItem[]) => void;
+  onOpenSettings: () => void;
 }
 
-export const ChatbotRAG: React.FC<ChatbotRAGProps> = ({ ragEngine, onSelectMedia }) => {
+export const ChatbotRAG: React.FC<ChatbotRAGProps> = ({
+  ragEngine,
+  onSelectMedia,
+  onExecuteBatchTrash,
+  onExecuteBatchStar,
+  onExecuteBatchVault,
+  onOpenSettings,
+}) => {
   const [input, setInput] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       id: 'init-1',
       sender: 'assistant',
-      text: 'Ask me to locate any photo or video in your gallery. Try "videos in Camera", "heavy files", or "photos from August".',
+      text: 'Ragie active. Ask me to find photos by date ("August 2026"), folder, dominant color, or duplicates. You can also command me to delete or star matching results.',
       timestamp: Date.now(),
     },
   ]);
@@ -37,17 +48,22 @@ export const ChatbotRAG: React.FC<ChatbotRAGProps> = ({ ragEngine, onSelectMedia
       timestamp: Date.now(),
     };
 
-    const { reply, matches } = ragEngine.query(userText);
+    const response = ragEngine.query(userText);
     const botMsg: ChatMessage = {
       id: `bot-${Date.now() + 1}`,
       sender: 'assistant',
-      text: reply,
+      text: response.reply,
       timestamp: Date.now() + 1,
-      matches,
+      matches: response.matches,
+      executableCommand: response.executableCommand,
     };
 
     setMessages(prev => [...prev, userMsg, botMsg]);
     setInput('');
+
+    if (response.executableCommand?.type === 'STATS_INTENT') {
+      onOpenSettings();
+    }
   };
 
   const handleQuickPrompt = (prompt: string) => {
@@ -59,12 +75,13 @@ export const ChatbotRAG: React.FC<ChatbotRAGProps> = ({ ragEngine, onSelectMedia
       <div className="flex-1 overflow-y-auto px-4 py-3 flex flex-col gap-4">
         {messages.map(msg => (
           <div key={msg.id} className={`flex flex-col ${msg.sender === 'user' ? 'items-end' : 'items-start'}`}>
-            <div className="flex items-center gap-1.5 mb-1 text-[10px] font-bold text-textMuted uppercase">
+            <div className="flex items-center gap-1.5 mb-1 text-[10px] font-bold text-textMuted uppercase tracking-wider">
               {msg.sender === 'assistant' ? <Bot className="w-3.5 h-3.5 text-accent" /> : <User className="w-3.5 h-3.5" />}
-              <span>{msg.sender === 'assistant' ? 'Gallry AI' : 'You'}</span>
+              <span>{msg.sender === 'assistant' ? 'Ragie' : 'User'}</span>
             </div>
+            
             <div
-              className={`p-3.5 rounded-2xl max-w-[85%] text-xs leading-relaxed font-medium shadow-sm ${
+              className={`p-3.5 rounded-2xl max-w-[88%] text-xs leading-relaxed font-medium shadow-sm ${
                 msg.sender === 'user'
                   ? 'bg-accent text-white rounded-br-none'
                   : 'bg-bgCard border border-borderSubtle text-textMain rounded-bl-none'
@@ -72,6 +89,35 @@ export const ChatbotRAG: React.FC<ChatbotRAGProps> = ({ ragEngine, onSelectMedia
             >
               {msg.text}
             </div>
+
+            {msg.executableCommand && msg.executableCommand.targetItems.length > 0 && (
+              <div className="mt-2 flex gap-2 w-full max-w-[88%]">
+                {msg.executableCommand.type === 'TRASH_INTENT' && (
+                  <button
+                    onClick={() => onExecuteBatchTrash(msg.executableCommand!.targetItems)}
+                    className="flex-1 py-2 bg-red-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
+                  >
+                    <Trash2 className="w-3.5 h-3.5" /> Confirm Trash ({msg.executableCommand.targetItems.length})
+                  </button>
+                )}
+                {msg.executableCommand.type === 'STAR_INTENT' && (
+                  <button
+                    onClick={() => onExecuteBatchStar(msg.executableCommand!.targetItems)}
+                    className="flex-1 py-2 bg-blue-500 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
+                  >
+                    <Star className="w-3.5 h-3.5 fill-current" /> Favorite All ({msg.executableCommand.targetItems.length})
+                  </button>
+                )}
+                {msg.executableCommand.type === 'VAULT_INTENT' && (
+                  <button
+                    onClick={() => onExecuteBatchVault(msg.executableCommand!.targetItems)}
+                    className="flex-1 py-2 bg-purple-600 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 shadow-md active:scale-95 transition-transform"
+                  >
+                    <Lock className="w-3.5 h-3.5" /> Vault All ({msg.executableCommand.targetItems.length})
+                  </button>
+                )}
+              </div>
+            )}
 
             {msg.matches && msg.matches.length > 0 && (
               <div className="grid grid-cols-3 gap-2 mt-3 w-full max-w-[95%]">
@@ -86,9 +132,9 @@ export const ChatbotRAG: React.FC<ChatbotRAGProps> = ({ ragEngine, onSelectMedia
                       {item.type === 'video' ? (
                         <video src={url} className="w-full h-full object-cover" />
                       ) : (
-                        <img src={url} className="w-full h-full object-cover" alt="" />
+                        <img draggable={false} src={url} className="w-full h-full object-cover" alt="" />
                       )}
-                      <div className="absolute bottom-1 right-1 bg-black/70 backdrop-blur-md px-1.5 py-0.5 rounded text-[8px] text-white font-bold">
+                      <div className="absolute bottom-1 right-1 bg-black/75 backdrop-blur-md px-1.5 py-0.5 rounded text-[8px] text-white font-bold">
                         {item.album}
                       </div>
                     </div>
@@ -101,35 +147,39 @@ export const ChatbotRAG: React.FC<ChatbotRAGProps> = ({ ragEngine, onSelectMedia
         <div ref={messagesEndRef} />
       </div>
 
-      {/* Suggested Quick Prompts */}
       <div className="px-4 py-2 flex gap-2 overflow-x-auto no-scrollbar">
         <button
-          onClick={() => handleQuickPrompt('Videos in Camera')}
+          onClick={() => handleQuickPrompt('Find duplicates')}
           className="px-3 py-1.5 bg-bgCard border border-borderSubtle rounded-full text-[10px] font-bold text-textMuted shrink-0 flex items-center gap-1 active:scale-95"
         >
-          <Sparkles className="w-3 h-3 text-accent" /> Videos in Camera
+          <Sparkles className="w-3 h-3 text-accent" /> Find Duplicates
         </button>
         <button
-          onClick={() => handleQuickPrompt('Large heavy files')}
+          onClick={() => handleQuickPrompt('Trash heavy files >15MB')}
           className="px-3 py-1.5 bg-bgCard border border-borderSubtle rounded-full text-[10px] font-bold text-textMuted shrink-0 flex items-center gap-1 active:scale-95"
         >
-          <ImageIcon className="w-3 h-3 text-accent" /> Heavy Files (&gt;15MB)
+          <Trash2 className="w-3 h-3 text-red-400" /> Trash Heavy Files
         </button>
         <button
-          onClick={() => handleQuickPrompt('Morning photos')}
+          onClick={() => handleQuickPrompt('Photos from August 2026')}
           className="px-3 py-1.5 bg-bgCard border border-borderSubtle rounded-full text-[10px] font-bold text-textMuted shrink-0 flex items-center gap-1 active:scale-95"
         >
-          <Sparkles className="w-3 h-3 text-accent" /> Morning Photos
+          <ImageIcon className="w-3 h-3 text-accent" /> August 2026
+        </button>
+        <button
+          onClick={() => handleQuickPrompt('Reset context')}
+          className="px-3 py-1.5 bg-bgCard border border-borderSubtle rounded-full text-[10px] font-bold text-textMuted shrink-0 flex items-center gap-1 active:scale-95"
+        >
+          <RotateCcw className="w-3 h-3" /> Clear Context
         </button>
       </div>
 
-      {/* Input Box */}
       <form onSubmit={handleSend} className="p-4 bg-bgCard border-t border-borderSubtle flex gap-2 items-center">
         <input
           type="text"
           value={input}
           onChange={e => setInput(e.target.value)}
-          placeholder="Describe what you are looking for..."
+          placeholder="Ask Ragie to find, delete, or filter..."
           className="flex-1 bg-bgBase border border-borderSubtle rounded-xl px-4 py-3 text-xs outline-none focus:border-accent text-textMain"
         />
         <button

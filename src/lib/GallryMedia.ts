@@ -14,6 +14,7 @@ export interface GallryMediaPlugin {
   requestStoragePermissions(): Promise<void>;
   loadMedia(): Promise<{ media: NativeMediaItem[] }>;
   batchTrash(options: { uris: string[] }): Promise<void>;
+  shareMedia(options: { path?: string; nativeUri?: string; mimeType?: string; title?: string }): Promise<void>;
 }
 
 export const GallryMedia = registerPlugin<GallryMediaPlugin>('GallryMedia');

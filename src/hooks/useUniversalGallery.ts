@@ -4,9 +4,10 @@ import { GallryMedia } from '../lib/GallryMedia';
 
 export interface AppMediaItem {
   id: string;
-  file?: File;         
-  nativeUri?: string;  
+  file?: File;
+  nativeUri?: string;
   fallbackUrl?: string;
+  path?: string;
   type: 'image' | 'video';
   size: number;
   lastModified: number;
@@ -27,12 +28,11 @@ export const useUniversalGallery = () => {
       if (!mappedAlbums[item.album]) mappedAlbums[item.album] = [];
       mappedAlbums[item.album].push(item);
     });
-
+    
     setAlbums(mappedAlbums);
     setIsLoaded(true);
   }, []);
 
-  // Android Native Auto-Load
   useEffect(() => {
     if (!isNative) return;
     
@@ -45,12 +45,12 @@ export const useUniversalGallery = () => {
           id: m.id,
           nativeUri: m.nativeUri,
           fallbackUrl: Capacitor.convertFileSrc(m.path),
+          path: m.path,
           type: m.type,
           size: m.size,
           lastModified: m.lastModified,
           album: m.album
         }));
-
         processAppMedia(appMedia);
       } catch (error) {
         console.error("Native Media Load Failed:", error);
@@ -60,7 +60,6 @@ export const useUniversalGallery = () => {
     fetchNativeMedia();
   }, [isNative, processAppMedia]);
 
-  // Web Browser Dev Fallback Loader
   const loadWebFiles = useCallback((e: Event) => {
     const target = e.target as HTMLInputElement;
     const files = target.files;
@@ -71,7 +70,6 @@ export const useUniversalGallery = () => {
       if (file.type.startsWith('image/') || file.type.startsWith('video/')) {
         const pathParts = file.webkitRelativePath ? file.webkitRelativePath.split('/') : [];
         const albumName = pathParts.length > 1 ? pathParts[pathParts.length - 2] : 'Web Uploads';
-
         mediaItems.push({
           id: `${file.name}-${file.lastModified}-${Math.random().toString(36).substring(7)}`,
           file,
@@ -94,7 +92,7 @@ export const useUniversalGallery = () => {
       input.type = 'file';
       input.multiple = true;
       input.accept = 'image/*,video/*';
-      input.setAttribute('webkitdirectory', 'true'); // Allow entire folder selection
+      input.setAttribute('webkitdirectory', 'true');
       input.addEventListener('change', loadWebFiles);
       inputRef.current = input;
     }

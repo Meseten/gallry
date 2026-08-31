@@ -51,34 +51,35 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
 
     const threshold = 110;
     const velocityThreshold = 750;
+    const throwTransition = { type: "spring" as const, stiffness: 400, damping: 30 };
 
     if (info.offset.x < -threshold || info.velocity.x < -velocityThreshold) {
-      await Haptics.impact({ style: ImpactStyle.Light });
-      await controls.start({ x: -window.innerWidth * 1.2, opacity: 0, transition: { duration: 0.18 } });
+      Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+      controls.start({ x: -window.innerWidth * 1.5, opacity: 0, transition: throwTransition });
       return onSwipe(item, 'left');
     }
     if (info.offset.x > threshold || info.velocity.x > velocityThreshold) {
-      await Haptics.impact({ style: ImpactStyle.Light });
-      await controls.start({ x: window.innerWidth * 1.2, opacity: 0, transition: { duration: 0.18 } });
+      Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+      controls.start({ x: window.innerWidth * 1.5, opacity: 0, transition: throwTransition });
       return onSwipe(item, 'right');
     }
     if (info.offset.y < -threshold || info.velocity.y < -velocityThreshold) {
-      await Haptics.impact({ style: ImpactStyle.Light });
-      await controls.start({ y: -window.innerHeight * 1.2, opacity: 0, transition: { duration: 0.18 } });
+      Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+      controls.start({ y: -window.innerHeight * 1.5, opacity: 0, transition: throwTransition });
       return onSwipe(item, 'up');
     }
     if (info.offset.y > threshold || info.velocity.y > velocityThreshold) {
-      await Haptics.impact({ style: ImpactStyle.Light });
-      await controls.start({ y: window.innerHeight * 1.2, opacity: 0, transition: { duration: 0.18 } });
+      Haptics.impact({ style: ImpactStyle.Light }).catch(() => {});
+      controls.start({ y: window.innerHeight * 1.5, opacity: 0, transition: throwTransition });
       return onSwipe(item, 'down');
     }
 
     controls.start({ x: 0, y: 0, transition: { type: 'spring', stiffness: 320, damping: 22 } });
   };
 
-  const handleDoubleTap = async (e: React.MouseEvent | React.PointerEvent) => {
+  const handleDoubleTap = (e: React.MouseEvent | React.PointerEvent) => {
     e.stopPropagation();
-    await Haptics.impact({ style: ImpactStyle.Medium });
+    Haptics.impact({ style: ImpactStyle.Medium }).catch(() => {});
     if (zoomScale > 1) {
       setZoomScale(1);
     } else {
@@ -112,7 +113,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
   if (!isFront) {
     return (
       <div className="absolute inset-0 rounded-3xl overflow-hidden bg-bgCard border border-borderSubtle scale-[0.94] translate-y-3 shadow-xl z-0 pointer-events-none transition-transform duration-200">
-        {item.type === 'video' ? <video src={blobUrl} className="w-full h-full object-cover opacity-40" /> : <img src={blobUrl} className="w-full h-full object-cover opacity-40" alt="" />}
+        {item.type === 'video' ? <video src={blobUrl} className="w-full h-full object-cover opacity-40" /> : <img draggable={false} src={blobUrl} className="w-full h-full object-cover opacity-40" alt="" />}
       </div>
     );
   }
@@ -123,11 +124,11 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
       style={{ x, y, rotate }}
       drag={zoomScale === 1}
       dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-      dragElastic={0.92}
+      dragElastic={1}
       onDragEnd={handleDragEnd}
       animate={controls}
     >
-      <img src={blobUrl} className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-35 scale-125 -z-10" alt="" aria-hidden="true" />
+      <img draggable={false} src={blobUrl} className="absolute inset-0 w-full h-full object-cover blur-3xl opacity-35 scale-125 -z-10" alt="" aria-hidden="true" />
 
       <motion.div
         className="w-full h-full flex items-center justify-center relative z-10"
@@ -139,7 +140,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         {item.type === 'video' ? (
           <video ref={videoRef} src={blobUrl} autoPlay loop muted={isMuted} playsInline className="w-full h-full object-contain pointer-events-none drop-shadow-md" />
         ) : (
-          <img src={blobUrl} className="w-full h-full object-contain pointer-events-none drop-shadow-md" alt="" />
+          <img draggable={false} src={blobUrl} className="w-full h-full object-contain pointer-events-none drop-shadow-md" alt="" />
         )}
       </motion.div>
 
@@ -154,7 +155,7 @@ export const SwipeCard: React.FC<SwipeCardProps> = ({
         )}
       </div>
 
-      <div id="side-actions" className="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col gap-3 z-30">
+      <div id="side-actions" onPointerDownCapture={(e) => e.stopPropagation()} className="absolute right-4 top-1/2 -translate-y-1/2 flex flex-col gap-3 z-30">
         <button onPointerDown={(e) => e.stopPropagation()} onClick={(e) => { e.stopPropagation(); onShare(item); }} className="w-11 h-11 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-white flex items-center justify-center active:scale-90 transition-transform shadow-lg">
           <Share2 className="w-5 h-5" />
         </button>

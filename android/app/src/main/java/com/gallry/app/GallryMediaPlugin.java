@@ -4,6 +4,7 @@ import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
 import android.content.ContentUris;
+import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
@@ -12,6 +13,7 @@ import android.provider.MediaStore;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.core.content.FileProvider;
 
 import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
@@ -22,6 +24,7 @@ import com.getcapacitor.annotation.CapacitorPlugin;
 import com.getcapacitor.annotation.Permission;
 import com.getcapacitor.annotation.PermissionCallback;
 
+import java.io.File;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,7 +58,7 @@ public class GallryMediaPlugin extends Plugin {
                         if (result.getResultCode() == Activity.RESULT_OK) {
                             call.resolve();
                         } else {
-                            call.reject("Deletion denied by user or OS");
+                            call.reject("Action denied by user or OS");
                         }
                         bridge.releaseCall(call);
                     }
@@ -172,6 +175,48 @@ public class GallryMediaPlugin extends Plugin {
                 }
             } catch (Exception e) {
                 call.reject("Failed to delete items: " + e.getMessage(), e);
+            }
+        });
+    }
+
+    @PluginMethod
+    public void shareMedia(PluginCall call) {
+        String path = call.getString("path");
+        String nativeUriStr = call.getString("nativeUri");
+        String mimeType = call.getString("mimeType", "image/*");
+        String title = call.getString("title", "Share Media");
+
+        bridge.executeOnMainThread(() -> {
+            try {
+                Uri uriToShare = null;
+                if (nativeUriStr != null && !nativeUriStr.isEmpty()) {
+                    uriToShare = Uri.parse(nativeUriStr);
+                } else if (path != null && !path.isEmpty()) {
+                    File file = new File(path);
+                    uriToShare = FileProvider.getUriForFile(
+                            getContext(),
+                            getContext().getPackageName() + ".fileprovider",
+                            file
+                    );
+                }
+
+                if (uriToShare == null) {
+                    call.reject("No valid media URI or path provided for sharing");
+                    return;
+                }
+
+                Intent shareIntent = new Intent(Intent.ACTION_SEND);
+                shareIntent.setType(mimeType);
+                shareIntent.putExtra(Intent.EXTRA_STREAM, uriToShare);
+                shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+
+                Intent chooser = Intent.createChooser(shareIntent, title);
+                chooser.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                getContext().startActivity(chooser);
+
+                call.resolve();
+            } catch (Exception e) {
+                call.reject("Native share failed: " + e.getMessage(), e);
             }
         });
     }
