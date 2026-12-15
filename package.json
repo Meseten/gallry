@@ -1,6 +1,7 @@
 {
   "name": "gallry",
   "private": true,
+  "license": "Apache-2.0",
   "version": "2.0.0",
   "description": "Gallry v2 - offline gallery cleaner with swipe gestures, on-device AI tags, random forest swipe prediction, local search, and a hidden encrypted vault.",
   "keywords": ["gallery", "android", "capacitor", "offline", "tensorflow-lite", "encrypted-vault", "pwa"],

@@ -26,3 +26,7 @@ dist-ssr
 # Android release signing (local only)
 android/keystore.properties
 android/*.jks
+
+# Local-only files (not part of the repository)
+knowledge.md
+*.apk

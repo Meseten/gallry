@@ -2,7 +2,18 @@
 
 All notable changes to Gallry are recorded here. Versions follow the Android `versionName` and `versionCode`.
 
-## v2.0.0 - versionCode 4
+## Unreleased - open source preparation
+
+### Added
+- `LICENSE` (Apache License 2.0), `NOTICE`, and `THIRD_PARTY_NOTICES.md`.
+- `PRIVACY.md` privacy policy: no data collection, no network, permissions, vault, and AI notes.
+- Apache-2.0 license field in `package.json`.
+
+### Changed
+- Repository is now public.
+- Release APKs are distributed only from GitHub Releases and are no longer tracked in git.
+- `knowledge.md` agent instruction file removed from the repository and from git history.
+- README links to the new license, notice, and privacy files.
 
 Renamed to Gallry v2 with a full documentation pass.
 

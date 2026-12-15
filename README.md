@@ -4,7 +4,8 @@ Gallry v2 is an offline gallery cleaner for Android and the web. Swipe through p
 
 - Version: 2.0.0
 - Android package: `com.gallry.app` (versionCode 4)
-- Release APK: [`Gallry-v2.0.0.apk`](./Gallry-v2.0.0.apk), also attached to GitHub Releases
+- Release APK: [GitHub Releases](https://github.com/Meseten/gallry/releases/latest) (asset `Gallry-v2.0.0.apk`)
+- License: Apache-2.0
 - Platforms: Android (Capacitor 8) and modern browsers (PWA)
 
 ## Table of contents
@@ -34,6 +35,10 @@ This README gives the full overview. Each topic also has a deep-dive file:
 | [`docs/SECURITY.md`](./docs/SECURITY.md) | Vault cryptography, lockout, auto-lock, screenshot blocking, Android hardening, web CSP, what is not protected |
 | [`docs/AI_MODEL.md`](./docs/AI_MODEL.md) | Model facts, tensor shapes, preprocessing, output decoding, thresholds, how to replace the model |
 | [`CHANGELOG.md`](./CHANGELOG.md) | Version history for v2.0.0 and v1.0.0 |
+| [`PRIVACY.md`](./PRIVACY.md) | Privacy policy: no data collection, no network, permissions, vault, AI |
+| [`LICENSE`](./LICENSE) | Apache License 2.0 |
+| [`NOTICE`](./NOTICE) | Copyright and attribution notice |
+| [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) | Third-party packages, model files, and their licenses |
 | [`android/app/src/main/assets/README.md`](./android/app/src/main/assets/README.md) | Bundled model files and tensor interface |
 
 ## Features
@@ -393,6 +398,11 @@ tests/
   logic.test.ts              Vitest tests for crypto and Ragie
 public/                      logo, favicon, manifest, service worker
 android/                     Capacitor Android project (Java plugins, Gradle)
+docs/                        algorithm, architecture, security, and model docs
+LICENSE, NOTICE              Apache-2.0 license and copyright notice
+THIRD_PARTY_NOTICES.md       third-party packages, model files, licenses
+PRIVACY.md                   privacy policy
+CHANGELOG.md                 version history
 ```
 
 Data flow:
@@ -445,7 +455,7 @@ Outputs:
 
 - `android/app/build/outputs/apk/debug/Gallry.apk`
 - `android/app/build/outputs/apk/release/Gallry.apk`
-- Root copy: `Gallry-v2.0.0.apk`
+- Release upload copy: `Gallry-v2.0.0.apk` (ignored by git; download the shipped APK from GitHub Releases)
 
 App facts:
 
@@ -476,6 +486,14 @@ Links:
 
 See `android/app/src/main/assets/README.md` for input and output details.
 
+## License
+
+Gallry v2 is open source under the [Apache License 2.0](./LICENSE). You may use, change, and redistribute it, including for commercial use, if you keep the copyright and license notices. See [`NOTICE`](./NOTICE) and [`THIRD_PARTY_NOTICES.md`](./THIRD_PARTY_NOTICES.md) for bundled third-party works. The TensorFlow Lite model and MobileNetV4 weights are Apache-2.0.
+
+## Privacy
+
+Gallry collects no data. It has no accounts, no analytics, no ads, and no remote servers. The Android app has no `INTERNET` permission. All data stays on the device. Read the full [privacy policy](./PRIVACY.md).
+
 ## Known limits
 
 - The vault PIN is 4 digits. PBKDF2 and the 5-try lockout slow guessing. Six digits or a passphrase would be stronger.
@@ -494,4 +512,4 @@ See `android/app/src/main/assets/README.md` for input and output details.
 - Export encrypted vault files in Settings > Vault Backup.
 - Export stats and settings in Settings > Data & Privacy.
 - "Delete All Data" clears local data and reloads the app.
-- `knowledge.md` is the project instruction file for AI agents.
+- Read the full [privacy policy](./PRIVACY.md) and [license](./LICENSE).
