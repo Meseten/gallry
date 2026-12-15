@@ -9,7 +9,7 @@
     --text-main: #111827;
     --text-muted: #6b7280;
     --border-subtle: #e5e7eb;
-    --accent-primary: #10b981; 
+    --accent-primary: #10b981;
   }
   .dark {
     --bg-base: #09090b;
@@ -22,6 +22,14 @@
     user-select: none;
     -webkit-tap-highlight-color: transparent;
   }
+  input,
+  textarea {
+    user-select: text;
+  }
+  img,
+  video {
+    -webkit-touch-callout: none;
+  }
   body {
     background-color: var(--bg-base);
     color: var(--text-main);
@@ -31,5 +39,29 @@
     width: 100vw;
     margin: 0;
     padding: 0;
+  }
+  button:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
 }

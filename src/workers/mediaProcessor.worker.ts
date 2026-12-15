@@ -33,27 +33,56 @@ function getClosestColor(r: number, g: number, b: number) {
   return closest;
 }
 
-function hammingDistance(hash1: string, hash2: string) {
-  let distance = 0;
-  for (let i = 0; i < 64; i++) {
-    if (hash1[i] !== hash2[i]) distance++;
-  }
-  return distance;
+interface HashBits {
+  hi: number;
+  lo: number;
 }
+
+function hashToBits(hash: string): HashBits {
+  let hi = 0;
+  let lo = 0;
+  for (let i = 0; i < 32; i++) if (hash[i] === '1') hi |= (1 << i);
+  for (let i = 32; i < 64; i++) if (hash[i] === '1') lo |= (1 << (i - 32));
+  return { hi, lo };
+}
+
+function popcount(value: number): number {
+  let n = value - ((value >>> 1) & 0x55555555);
+  n = (n & 0x33333333) + ((n >>> 2) & 0x33333333);
+  return (((n + (n >>> 4)) & 0x0f0f0f0f) * 0x01010101) >>> 24;
+}
+
+function hammingBits(a: HashBits, b: HashBits): number {
+  return popcount(a.hi ^ b.hi) + popcount(a.lo ^ b.lo);
+}
+
+interface SeenHash {
+  id: string;
+  bits: HashBits;
+  time: number;
+}
+
+// Kept across batches so duplicates are found even when copies are far apart.
+const seenHashes: SeenHash[] = [];
+const MAX_SEEN = 4000;
 
 self.onmessage = async (e: MessageEvent) => {
   const { type, payload } = e.data;
-  
+
+  if (type === 'RESET_HASHES') {
+    seenHashes.length = 0;
+    return;
+  }
+
   if (type === 'PROCESS_BATCH') {
-    const { items } = payload;
+    const { items } = payload as { items: import('../hooks/useUniversalGallery').AppMediaItem[] };
     const results: ProcessedMediaMeta[] = [];
     const canvas = new OffscreenCanvas(9, 8);
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    
+
     if (!ctx) return;
 
-    for (let i = 0; i < items.length; i++) {
-      const item = items[i];
+    for (const item of items) {
       if (item.type === 'video') continue;
 
       try {
@@ -68,50 +97,58 @@ self.onmessage = async (e: MessageEvent) => {
         }
 
         const bitmap = await createImageBitmap(blob, { resizeWidth: 64, resizeHeight: 64 });
-        
-        // 1. Color Quantization
+
+        // 1. Dominant color
         ctx.clearRect(0, 0, 9, 8);
         ctx.drawImage(bitmap, 0, 0, 1, 1);
         const colorData = ctx.getImageData(0, 0, 1, 1).data;
         const dominantColor = getClosestColor(colorData[0], colorData[1], colorData[2]);
-        
-        // 2. dHash (Difference Hash)
+
+        // 2. dHash (difference hash)
         ctx.drawImage(bitmap, 0, 0, 9, 8);
         const imgData = ctx.getImageData(0, 0, 9, 8).data;
-        
+
         let dHash = '';
         for (let row = 0; row < 8; row++) {
           for (let col = 0; col < 8; col++) {
             const leftPixelIdx = (row * 9 + col) * 4;
             const rightPixelIdx = (row * 9 + (col + 1)) * 4;
-            
-            const leftLuma = (imgData[leftPixelIdx] + imgData[leftPixelIdx+1] + imgData[leftPixelIdx+2]) / 3;
-            const rightLuma = (imgData[rightPixelIdx] + imgData[rightPixelIdx+1] + imgData[rightPixelIdx+2]) / 3;
-            
+
+            const leftLuma = (imgData[leftPixelIdx] + imgData[leftPixelIdx + 1] + imgData[leftPixelIdx + 2]) / 3;
+            const rightLuma = (imgData[rightPixelIdx] + imgData[rightPixelIdx + 1] + imgData[rightPixelIdx + 2]) / 3;
+
             dHash += leftLuma > rightLuma ? '1' : '0';
           }
         }
-        
-        // 3. Duplicate & Burst Detection
+
+        // 3. Duplicate and burst detection against all known hashes (fast bit compare).
+        const bits = hashToBits(dHash);
         let isDuplicate = false;
         let isBurst = false;
-        
-        if (i > 0) {
-          const prev = results[i - 1];
-          if (prev) {
-            const timeDiff = Math.abs(item.lastModified - items[i-1].lastModified);
+
+        for (const seen of seenHashes) {
+          if (seen.id === item.id) continue;
+          const distance = hammingBits(bits, seen.bits);
+          if (distance > 16) continue;
+          const timeDiff = Math.abs(item.lastModified - seen.time);
+          if (distance <= 10) {
             if (timeDiff < 2000) isBurst = true;
-            if (hammingDistance(dHash, prev.dHash) < 10) isDuplicate = true;
+            isDuplicate = true;
+            break;
+          } else if (timeDiff < 1500) {
+            isBurst = true;
           }
         }
 
+        if (seenHashes.length >= MAX_SEEN) seenHashes.shift();
+        seenHashes.push({ id: item.id, bits, time: item.lastModified });
         results.push({ id: item.id, dHash, colors: [dominantColor], isDuplicate, isBurst });
         bitmap.close();
       } catch (err) {
         console.error("Worker processing failed for item:", item.id, err);
       }
     }
-    
+
     self.postMessage({ type: 'BATCH_COMPLETED', payload: results });
   }
 };

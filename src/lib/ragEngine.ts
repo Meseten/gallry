@@ -41,7 +41,7 @@ const STAR_TRIGGER_WORDS = ['favorite', 'star', 'heart', 'save', 'bookmark'];
 const VAULT_TRIGGER_WORDS = ['vault', 'lock', 'hide', 'encrypt', 'secure'];
 const STATS_TRIGGER_WORDS = ['stats', 'statistics', 'storage', 'space', 'memory', 'usage', 'analytics', 'how many'];
 const FOLLOW_UP_KEYWORDS = ['these', 'those', 'them', 'only', 'filter', 'what about', 'from those', 'and'];
-const IGNORE_WORDS = ['find', 'show', 'me', 'the', 'pictures', 'photos', 'videos', 'of', 'in', 'that', 'are', 'a', 'an', 'files', 'please', 'all', 'look', 'for'];
+const IGNORE_WORDS = ['find', 'show', 'me', 'the', 'pictures', 'photos', 'videos', 'of', 'in', 'that', 'are', 'a', 'an', 'files', 'please', 'all', 'look', 'for', 'from', 'with', 'on', 'at', 'by', 'to', 'my', 'and', 'or'];
 
 // Intelligent Fuzzy String Comparison
 function levenshteinDistance(a: string, b: string): number {
@@ -83,7 +83,7 @@ export class LocalRAGEngine {
   private documents: MediaDocument[] = [];
   private conversationalMemory: MediaDocument[] = [];
 
-  public indexLibrary(items: AppMediaItem[], metaDataMap: Record<string, ProcessedMediaMeta>) {
+  public indexLibrary(items: AppMediaItem[], metaDataMap: Record<string, ProcessedMediaMeta>, aiTags?: Record<string, string[]>) {
     this.documents = items.map(item => {
       const date = new Date(item.lastModified);
       const hour = date.getHours();
@@ -103,9 +103,12 @@ export class LocalRAGEngine {
       const idTokens = item.id.toLowerCase().split(/[\s_.-]+/);
       const meta = metaDataMap[item.id];
 
+      const tagTokens = (aiTags?.[item.id] ?? []).flatMap(tag => [tag.toLowerCase(), ...tag.toLowerCase().split(/[\s_-]+/)]);
+
       const tokens = new Set<string>([
         item.type,
         item.album.toLowerCase(),
+        ...tagTokens,
         monthName,
         MONTH_SHORT[monthIndex],
         year.toString(),
@@ -192,13 +195,21 @@ export class LocalRAGEngine {
       return { reply: 'Your library is empty. Select a device folder to begin.', matches: [] };
     }
 
+    // Greeting / help intent
+    if (GREETINGS.some(g => rawInput === g || rawInput.startsWith(`${g} `) || rawInput === `can you help`)) {
+      return {
+        reply: 'I am Ragie, your offline gallery assistant. I can find files by folder, month, date, color, size, duplicates, or burst photos. Try "photos from August 2026", "large videos", "red photos", or "find duplicates". You can also say "delete these" or "star these" after a search.',
+        matches: []
+      };
+    }
+
     if (rawTokens.includes('clear') || rawTokens.includes('reset') || rawInput.includes('start over')) {
       this.conversationalMemory = [];
       return { reply: 'Context reset. What would you like me to find?', matches: [] };
     }
 
     // Capture Stats/Analytics Intent
-    if (STATS_TRIGGER_WORDS.some(w => rawInput.includes(w)) && !rawInput.includes('photo') && !rawInput.includes('video')) {
+    if (STATS_TRIGGER_WORDS.some(w => rawInput.includes(w))) {
       return {
         reply: `You currently have ${this.documents.length} media items indexed. Opening your Intelligence Dashboard now.`,
         matches: [],
@@ -226,9 +237,16 @@ export class LocalRAGEngine {
     const searchPool = isFollowUp ? this.conversationalMemory : this.documents;
     const timeRange = this.parseTemporalRange(rawInput);
 
+    const skipToken = (token: string) => FOLLOW_UP_KEYWORDS.includes(token) || TRASH_TRIGGER_WORDS.includes(token) || STAR_TRIGGER_WORDS.includes(token) || VAULT_TRIGGER_WORDS.includes(token) || IGNORE_WORDS.includes(token) || GREETINGS.includes(token);
+    const contentTokens = rawTokens.filter(token => !skipToken(token));
+    const dateTokens = rawTokens.filter(token => MONTHS.includes(token) || MONTH_SHORT.includes(token) || /^\d{4}$/.test(token));
+    const requiredContent = Math.max(1, Math.ceil(contentTokens.length / 2));
+
     const scoredDocs = searchPool.map(doc => {
       let score = 0;
       let matchedAttributes = 0;
+      let matchedContent = 0;
+      const dateOk = dateTokens.every(token => doc.tokens.has(token));
 
       // 1. Time Range Verification
       if (timeRange) {
@@ -244,14 +262,15 @@ export class LocalRAGEngine {
         matchedAttributes += 2;
       }
 
-      // 3. Month & Year Verification
+      // 3. Month & Year Verification (both month and year must match)
+      const yearTokens = rawTokens.filter(t => /^\d{4}$/.test(t)).map(t => parseInt(t, 10));
       for (let i = 0; i < MONTHS.length; i++) {
-        if (rawTokens.includes(MONTHS[i]) && rawTokens.includes(doc.year.toString())) {
-          if (doc.monthIndex === i && doc.year === parseInt(doc.year.toString(), 10)) {
-            score += 30;
-            matchedAttributes += 2;
-          }
-        }
+        const monthMentioned = rawTokens.includes(MONTHS[i]) || rawTokens.includes(MONTH_SHORT[i]);
+        if (!monthMentioned) continue;
+        if (doc.monthIndex !== i) continue;
+        if (yearTokens.length > 0 && !yearTokens.includes(doc.year)) continue;
+        score += 30;
+        matchedAttributes += 2;
       }
 
       // 4. Token & Smart Fuzzy Matching
@@ -261,28 +280,31 @@ export class LocalRAGEngine {
         if (COLOR_KEYWORDS.includes(token) && doc.tokens.has(token)) {
           score += 15;
           matchedAttributes++;
+          matchedContent++;
           continue;
         }
 
         if (doc.tokens.has(token)) {
           score += 6;
           matchedAttributes++;
+          matchedContent++;
         } else {
           for (const docToken of doc.tokens) {
             if (isFuzzyMatch(token, docToken)) {
               score += 4;
               matchedAttributes++;
+              matchedContent++;
               break;
             }
           }
         }
       }
 
-      return { doc, score, matchedAttributes };
+      return { doc, score, matchedAttributes, matchedContent, dateOk };
     });
 
     const results = scoredDocs
-      .filter(d => d.score > 0 && d.matchedAttributes > 0)
+      .filter(d => d.score > 0 && d.matchedAttributes > 0 && d.matchedContent >= requiredContent && d.dateOk)
       .sort((a, b) => b.score - a.score)
       .map(d => d.doc);
 
@@ -304,7 +326,7 @@ export class LocalRAGEngine {
     const count = results.length;
     const plural = count === 1 ? 'file' : 'files';
 
-    let reply = '';
+    let reply: string;
     if (isFollowUp) {
       reply = `Filtered previous results down to ${count} ${plural}.`;
     } else {

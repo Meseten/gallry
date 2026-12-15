@@ -1,0 +1,17 @@
+{
+  "name": "Gallry",
+  "short_name": "Gallry",
+  "description": "Offline gallery cleaner with swipe gestures, on-device AI tags, local search, and a hidden encrypted vault.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#09090b",
+  "theme_color": "#09090b",
+  "icons": [
+    {
+      "src": "/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

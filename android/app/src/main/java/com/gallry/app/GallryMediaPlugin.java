@@ -3,12 +3,16 @@ package com.gallry.app;
 import android.Manifest;
 import android.app.Activity;
 import android.app.PendingIntent;
+import android.content.ClipData;
+import android.content.ContentResolver;
 import android.content.ContentUris;
 import android.content.Intent;
 import android.database.Cursor;
 import android.net.Uri;
 import android.os.Build;
+import android.os.Bundle;
 import android.provider.MediaStore;
+import android.view.WindowManager;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.IntentSenderRequest;
@@ -68,6 +72,26 @@ public class GallryMediaPlugin extends Plugin {
     }
 
     @PluginMethod
+    public void setSecureScreen(PluginCall call) {
+        boolean secure = Boolean.TRUE.equals(call.getBoolean("secure", false));
+        bridge.executeOnMainThread(() -> {
+            try {
+                Activity activity = getActivity();
+                if (activity != null) {
+                    if (secure) {
+                        activity.getWindow().addFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                    } else {
+                        activity.getWindow().clearFlags(WindowManager.LayoutParams.FLAG_SECURE);
+                    }
+                }
+                call.resolve();
+            } catch (Exception e) {
+                call.reject("Failed to change screen security", e);
+            }
+        });
+    }
+
+    @PluginMethod
     public void requestStoragePermissions(PluginCall call) {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             requestPermissionForAlias("media", call, "permissionsCallback");
@@ -89,6 +113,9 @@ public class GallryMediaPlugin extends Plugin {
     @PluginMethod
     public void loadMedia(PluginCall call) {
         JSArray mediaArray = new JSArray();
+        Integer limit = call.getInt("limit");
+        Integer offset = call.getInt("offset");
+        int pageOffset = offset != null ? Math.max(0, offset) : 0;
         String[] projection = {
                 MediaStore.MediaColumns._ID,
                 MediaStore.MediaColumns.DATA,
@@ -103,7 +130,31 @@ public class GallryMediaPlugin extends Plugin {
         String selection = MediaStore.Files.FileColumns.MEDIA_TYPE + "=" + MediaStore.Files.FileColumns.MEDIA_TYPE_IMAGE + " OR " +
                 MediaStore.Files.FileColumns.MEDIA_TYPE + "=" + MediaStore.Files.FileColumns.MEDIA_TYPE_VIDEO;
 
-        try (Cursor cursor = getContext().getContentResolver().query(queryUri, projection, selection, null, MediaStore.MediaColumns.DATE_MODIFIED + " DESC")) {
+        // The ID tiebreaker keeps page offsets stable when two files share a timestamp.
+        String sortOrder = MediaStore.MediaColumns.DATE_MODIFIED + " DESC, " + MediaStore.MediaColumns._ID + " DESC";
+        Cursor mediaCursor;
+        try {
+            if (limit != null && limit > 0) {
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                    Bundle queryArgs = new Bundle();
+                    queryArgs.putInt(ContentResolver.QUERY_ARG_LIMIT, limit);
+                    queryArgs.putInt(ContentResolver.QUERY_ARG_OFFSET, pageOffset);
+                    queryArgs.putString(ContentResolver.QUERY_ARG_SQL_SORT_ORDER, sortOrder);
+                    queryArgs.putString(ContentResolver.QUERY_ARG_SQL_SELECTION, selection);
+                    mediaCursor = getContext().getContentResolver().query(queryUri, projection, queryArgs, null);
+                } else {
+                    mediaCursor = getContext().getContentResolver().query(queryUri, projection, selection, null,
+                            sortOrder + " LIMIT " + limit + " OFFSET " + pageOffset);
+                }
+            } else {
+                mediaCursor = getContext().getContentResolver().query(queryUri, projection, selection, null, sortOrder);
+            }
+        } catch (Exception e) {
+            call.reject("Failed to query MediaStore", e);
+            return;
+        }
+
+        try (Cursor cursor = mediaCursor) {
             if (cursor != null) {
                 int idCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns._ID);
                 int dataCol = cursor.getColumnIndexOrThrow(MediaStore.MediaColumns.DATA);
@@ -208,6 +259,7 @@ public class GallryMediaPlugin extends Plugin {
                 Intent shareIntent = new Intent(Intent.ACTION_SEND);
                 shareIntent.setType(mimeType);
                 shareIntent.putExtra(Intent.EXTRA_STREAM, uriToShare);
+                shareIntent.setClipData(ClipData.newRawUri("media", uriToShare));
                 shareIntent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
                 Intent chooser = Intent.createChooser(shareIntent, title);

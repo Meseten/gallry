@@ -1,67 +1,80 @@
 import { driver } from 'driver.js';
 import 'driver.js/dist/driver.css';
 
-export const initOnboarding = () => {
+const STEPS = [
+  {
+    element: '#gallry-logo',
+    popover: {
+      title: 'Hidden Vault',
+      description: 'Press and hold the Gallry logo for one second to open your hidden, encrypted vault. There is no visible vault button.',
+      side: 'bottom' as const,
+      align: 'start' as const
+    }
+  },
+  {
+    element: '#swipe-deck-area',
+    popover: {
+      title: 'The Deck',
+      description: 'Swipe Left to Trash, Right to Keep, Down to Vault, Up to Favorite. Double-tap to zoom.',
+      side: 'bottom' as const,
+      align: 'center' as const
+    }
+  },
+  {
+    element: '#side-actions',
+    popover: {
+      title: 'Media Controls',
+      description: 'Share, zoom, control video playback, and inspect file details.',
+      side: 'left' as const,
+      align: 'center' as const
+    }
+  },
+  {
+    element: '#action-dock',
+    popover: {
+      title: 'Action Controls',
+      description: 'Mistake? Tap Undo or Redo. These buttons match the swipe gestures.',
+      side: 'top' as const,
+      align: 'center' as const
+    }
+  },
+  {
+    element: '#nav-assistant',
+    popover: {
+      title: 'AI Search Assistant',
+      description: 'Use the local offline assistant to search your gallery by color, date, or folder.',
+      side: 'top' as const,
+      align: 'center' as const
+    }
+  }
+];
+
+export const initOnboarding = (force = false) => {
   const hasRun = localStorage.getItem('gallry_onboarded');
-  if (hasRun) return;
+  if (hasRun && !force) return;
+
+  // Only keep steps whose target element exists right now.
+  const steps = STEPS.filter(step => document.querySelector(step.element));
+  if (steps.length === 0) return;
 
   const driverObj = driver({
     showProgress: true,
     animate: true,
-    allowClose: false,
+    allowClose: true,
     overlayColor: 'rgba(0,0,0,0.85)',
-    steps: [
-      {
-        element: '#gallry-logo',
-        popover: {
-          title: 'Stealth Vault',
-          description: 'Long-press the logo for 1 second to reveal your secure AES-encrypted vault.',
-          side: 'bottom',
-          align: 'start'
-        }
-      },
-      {
-        element: '#swipe-deck-area',
-        popover: {
-          title: 'The Deck',
-          description: 'Swipe Left to Trash, Right to Keep, Down to Vault, Up to Favorite. Double-tap to Zoom.',
-          side: 'bottom',
-          align: 'center'
-        }
-      },
-      {
-        element: '#side-actions',
-        popover: {
-          title: 'Media Controls',
-          description: 'Share instantly, toggle zoom, control video playback, and inspect file metadata.',
-          side: 'left',
-          align: 'center'
-        }
-      },
-      {
-        element: '#action-dock',
-        popover: {
-          title: 'Action Controls',
-          description: 'Mistake? Tap Undo. These buttons map exactly to the swipe gestures if you prefer tapping.',
-          side: 'top',
-          align: 'center'
-        }
-      },
-      {
-        element: '#nav-assistant',
-        popover: {
-          title: 'AI Search Assistant',
-          description: 'Tap here to use the local offline AI to search your gallery by color, time, or folder.',
-          side: 'top',
-          align: 'center'
-        }
-      }
-    ],
+    steps,
     onDestroyStarted: () => {
       localStorage.setItem('gallry_onboarded', 'true');
       driverObj.destroy();
     }
   });
 
-  setTimeout(() => driverObj.drive(), 600);
+  setTimeout(() => {
+    if (document.querySelector('#gallry-logo')) driverObj.drive();
+  }, 600);
+};
+
+export const resetOnboarding = () => {
+  localStorage.removeItem('gallry_onboarded');
+  initOnboarding(true);
 };

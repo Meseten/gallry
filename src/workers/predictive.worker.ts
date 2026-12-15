@@ -2,8 +2,11 @@ export interface FeatureVector { id: string; size: number; timeDeltaToPrevious: 
 export type SwipeLabel = 'TRASH' | 'KEEP';
 interface DatasetEntry { features: number[]; label: SwipeLabel; }
 
+type TreeNode = { index: number; val: number; left: TreeChild; right: TreeChild };
+type TreeChild = TreeNode | SwipeLabel;
+
 class DecisionTree {
-  public root: any = null;
+  public root: TreeChild | null = null;
   private maxDepth = 5;
   private minSamples = 2;
 
@@ -31,7 +34,7 @@ class DecisionTree {
     this.root = this.build(data, 1);
   }
 
-  private build(data: DatasetEntry[], depth: number): any {
+  private build(data: DatasetEntry[], depth: number): TreeChild {
     if (depth >= this.maxDepth || data.length <= this.minSamples) return this.toTerminal(data);
     let best = { index: 0, val: 0, score: Infinity, groups: { left: [] as DatasetEntry[], right: [] as DatasetEntry[] } };
     for (let i = 0; i < data[0].features.length; i++) {
@@ -45,13 +48,14 @@ class DecisionTree {
     return { index: best.index, val: best.val, left: this.build(best.groups.left, depth + 1), right: this.build(best.groups.right, depth + 1) };
   }
 
-  private toTerminal(data: DatasetEntry[]) {
+  private toTerminal(data: DatasetEntry[]): SwipeLabel {
     const trash = data.filter(i => i.label === 'TRASH').length;
     return trash >= data.length / 2 ? 'TRASH' : 'KEEP';
   }
 
-  public predict(features: number[], node = this.root): SwipeLabel {
-    if (typeof node === 'string') return node as SwipeLabel;
+  public predict(features: number[], node: TreeChild | null = this.root): SwipeLabel {
+    if (node === null) return 'KEEP';
+    if (typeof node === 'string') return node;
     return features[node.index] < node.val ? this.predict(features, node.left) : this.predict(features, node.right);
   }
 }
@@ -59,16 +63,16 @@ class DecisionTree {
 class RandomForest {
   private trees: DecisionTree[] = [];
   private numTrees: number;
-  
+
   constructor(numTrees = 7) {
     this.numTrees = numTrees;
   }
-  
+
   public fit(data: DatasetEntry[]) {
     this.trees = [];
     for (let i = 0; i < this.numTrees; i++) {
       const tree = new DecisionTree();
-      const sample = Array.from({length: data.length}, () => data[Math.floor(Math.random() * data.length)]);
+      const sample = Array.from({ length: data.length }, () => data[Math.floor(Math.random() * data.length)]);
       tree.train(sample);
       this.trees.push(tree);
     }

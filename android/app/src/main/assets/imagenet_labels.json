@@ -1,0 +1,4002 @@
+[
+  {
+    "synset": "n01440764",
+    "label": "tench"
+  },
+  {
+    "synset": "n01443537",
+    "label": "goldfish"
+  },
+  {
+    "synset": "n01484850",
+    "label": "great white shark"
+  },
+  {
+    "synset": "n01491361",
+    "label": "tiger shark"
+  },
+  {
+    "synset": "n01494475",
+    "label": "hammerhead"
+  },
+  {
+    "synset": "n01496331",
+    "label": "electric ray"
+  },
+  {
+    "synset": "n01498041",
+    "label": "stingray"
+  },
+  {
+    "synset": "n01514668",
+    "label": "cock"
+  },
+  {
+    "synset": "n01514859",
+    "label": "hen"
+  },
+  {
+    "synset": "n01518878",
+    "label": "ostrich"
+  },
+  {
+    "synset": "n01530575",
+    "label": "brambling"
+  },
+  {
+    "synset": "n01531178",
+    "label": "goldfinch"
+  },
+  {
+    "synset": "n01532829",
+    "label": "house finch"
+  },
+  {
+    "synset": "n01534433",
+    "label": "junco"
+  },
+  {
+    "synset": "n01537544",
+    "label": "indigo bunting"
+  },
+  {
+    "synset": "n01558993",
+    "label": "robin"
+  },
+  {
+    "synset": "n01560419",
+    "label": "bulbul"
+  },
+  {
+    "synset": "n01580077",
+    "label": "jay"
+  },
+  {
+    "synset": "n01582220",
+    "label": "magpie"
+  },
+  {
+    "synset": "n01592084",
+    "label": "chickadee"
+  },
+  {
+    "synset": "n01601694",
+    "label": "water ouzel"
+  },
+  {
+    "synset": "n01608432",
+    "label": "kite"
+  },
+  {
+    "synset": "n01614925",
+    "label": "bald eagle"
+  },
+  {
+    "synset": "n01616318",
+    "label": "vulture"
+  },
+  {
+    "synset": "n01622779",
+    "label": "great grey owl"
+  },
+  {
+    "synset": "n01629819",
+    "label": "European fire salamander"
+  },
+  {
+    "synset": "n01630670",
+    "label": "common newt"
+  },
+  {
+    "synset": "n01631663",
+    "label": "eft"
+  },
+  {
+    "synset": "n01632458",
+    "label": "spotted salamander"
+  },
+  {
+    "synset": "n01632777",
+    "label": "axolotl"
+  },
+  {
+    "synset": "n01641577",
+    "label": "bullfrog"
+  },
+  {
+    "synset": "n01644373",
+    "label": "tree frog"
+  },
+  {
+    "synset": "n01644900",
+    "label": "tailed frog"
+  },
+  {
+    "synset": "n01664065",
+    "label": "loggerhead"
+  },
+  {
+    "synset": "n01665541",
+    "label": "leatherback turtle"
+  },
+  {
+    "synset": "n01667114",
+    "label": "mud turtle"
+  },
+  {
+    "synset": "n01667778",
+    "label": "terrapin"
+  },
+  {
+    "synset": "n01669191",
+    "label": "box turtle"
+  },
+  {
+    "synset": "n01675722",
+    "label": "banded gecko"
+  },
+  {
+    "synset": "n01677366",
+    "label": "common iguana"
+  },
+  {
+    "synset": "n01682714",
+    "label": "American chameleon"
+  },
+  {
+    "synset": "n01685808",
+    "label": "whiptail"
+  },
+  {
+    "synset": "n01687978",
+    "label": "agama"
+  },
+  {
+    "synset": "n01688243",
+    "label": "frilled lizard"
+  },
+  {
+    "synset": "n01689811",
+    "label": "alligator lizard"
+  },
+  {
+    "synset": "n01692333",
+    "label": "Gila monster"
+  },
+  {
+    "synset": "n01693334",
+    "label": "green lizard"
+  },
+  {
+    "synset": "n01694178",
+    "label": "African chameleon"
+  },
+  {
+    "synset": "n01695060",
+    "label": "Komodo dragon"
+  },
+  {
+    "synset": "n01697457",
+    "label": "African crocodile"
+  },
+  {
+    "synset": "n01698640",
+    "label": "American alligator"
+  },
+  {
+    "synset": "n01704323",
+    "label": "triceratops"
+  },
+  {
+    "synset": "n01728572",
+    "label": "thunder snake"
+  },
+  {
+    "synset": "n01728920",
+    "label": "ringneck snake"
+  },
+  {
+    "synset": "n01729322",
+    "label": "hognose snake"
+  },
+  {
+    "synset": "n01729977",
+    "label": "green snake"
+  },
+  {
+    "synset": "n01734418",
+    "label": "king snake"
+  },
+  {
+    "synset": "n01735189",
+    "label": "garter snake"
+  },
+  {
+    "synset": "n01737021",
+    "label": "water snake"
+  },
+  {
+    "synset": "n01739381",
+    "label": "vine snake"
+  },
+  {
+    "synset": "n01740131",
+    "label": "night snake"
+  },
+  {
+    "synset": "n01742172",
+    "label": "boa constrictor"
+  },
+  {
+    "synset": "n01744401",
+    "label": "rock python"
+  },
+  {
+    "synset": "n01748264",
+    "label": "Indian cobra"
+  },
+  {
+    "synset": "n01749939",
+    "label": "green mamba"
+  },
+  {
+    "synset": "n01751748",
+    "label": "sea snake"
+  },
+  {
+    "synset": "n01753488",
+    "label": "horned viper"
+  },
+  {
+    "synset": "n01755581",
+    "label": "diamondback"
+  },
+  {
+    "synset": "n01756291",
+    "label": "sidewinder"
+  },
+  {
+    "synset": "n01768244",
+    "label": "trilobite"
+  },
+  {
+    "synset": "n01770081",
+    "label": "harvestman"
+  },
+  {
+    "synset": "n01770393",
+    "label": "scorpion"
+  },
+  {
+    "synset": "n01773157",
+    "label": "black and gold garden spider"
+  },
+  {
+    "synset": "n01773549",
+    "label": "barn spider"
+  },
+  {
+    "synset": "n01773797",
+    "label": "garden spider"
+  },
+  {
+    "synset": "n01774384",
+    "label": "black widow"
+  },
+  {
+    "synset": "n01774750",
+    "label": "tarantula"
+  },
+  {
+    "synset": "n01775062",
+    "label": "wolf spider"
+  },
+  {
+    "synset": "n01776313",
+    "label": "tick"
+  },
+  {
+    "synset": "n01784675",
+    "label": "centipede"
+  },
+  {
+    "synset": "n01795545",
+    "label": "black grouse"
+  },
+  {
+    "synset": "n01796340",
+    "label": "ptarmigan"
+  },
+  {
+    "synset": "n01797886",
+    "label": "ruffed grouse"
+  },
+  {
+    "synset": "n01798484",
+    "label": "prairie chicken"
+  },
+  {
+    "synset": "n01806143",
+    "label": "peacock"
+  },
+  {
+    "synset": "n01806567",
+    "label": "quail"
+  },
+  {
+    "synset": "n01807496",
+    "label": "partridge"
+  },
+  {
+    "synset": "n01817953",
+    "label": "African grey"
+  },
+  {
+    "synset": "n01818515",
+    "label": "macaw"
+  },
+  {
+    "synset": "n01819313",
+    "label": "sulphur-crested cockatoo"
+  },
+  {
+    "synset": "n01820546",
+    "label": "lorikeet"
+  },
+  {
+    "synset": "n01824575",
+    "label": "coucal"
+  },
+  {
+    "synset": "n01828970",
+    "label": "bee eater"
+  },
+  {
+    "synset": "n01829413",
+    "label": "hornbill"
+  },
+  {
+    "synset": "n01833805",
+    "label": "hummingbird"
+  },
+  {
+    "synset": "n01843065",
+    "label": "jacamar"
+  },
+  {
+    "synset": "n01843383",
+    "label": "toucan"
+  },
+  {
+    "synset": "n01847000",
+    "label": "drake"
+  },
+  {
+    "synset": "n01855032",
+    "label": "red-breasted merganser"
+  },
+  {
+    "synset": "n01855672",
+    "label": "goose"
+  },
+  {
+    "synset": "n01860187",
+    "label": "black swan"
+  },
+  {
+    "synset": "n01871265",
+    "label": "tusker"
+  },
+  {
+    "synset": "n01872401",
+    "label": "echidna"
+  },
+  {
+    "synset": "n01873310",
+    "label": "platypus"
+  },
+  {
+    "synset": "n01877812",
+    "label": "wallaby"
+  },
+  {
+    "synset": "n01882714",
+    "label": "koala"
+  },
+  {
+    "synset": "n01883070",
+    "label": "wombat"
+  },
+  {
+    "synset": "n01910747",
+    "label": "jellyfish"
+  },
+  {
+    "synset": "n01914609",
+    "label": "sea anemone"
+  },
+  {
+    "synset": "n01917289",
+    "label": "brain coral"
+  },
+  {
+    "synset": "n01924916",
+    "label": "flatworm"
+  },
+  {
+    "synset": "n01930112",
+    "label": "nematode"
+  },
+  {
+    "synset": "n01943899",
+    "label": "conch"
+  },
+  {
+    "synset": "n01944390",
+    "label": "snail"
+  },
+  {
+    "synset": "n01945685",
+    "label": "slug"
+  },
+  {
+    "synset": "n01950731",
+    "label": "sea slug"
+  },
+  {
+    "synset": "n01955084",
+    "label": "chiton"
+  },
+  {
+    "synset": "n01968897",
+    "label": "chambered nautilus"
+  },
+  {
+    "synset": "n01978287",
+    "label": "Dungeness crab"
+  },
+  {
+    "synset": "n01978455",
+    "label": "rock crab"
+  },
+  {
+    "synset": "n01980166",
+    "label": "fiddler crab"
+  },
+  {
+    "synset": "n01981276",
+    "label": "king crab"
+  },
+  {
+    "synset": "n01983481",
+    "label": "American lobster"
+  },
+  {
+    "synset": "n01984695",
+    "label": "spiny lobster"
+  },
+  {
+    "synset": "n01985128",
+    "label": "crayfish"
+  },
+  {
+    "synset": "n01986214",
+    "label": "hermit crab"
+  },
+  {
+    "synset": "n01990800",
+    "label": "isopod"
+  },
+  {
+    "synset": "n02002556",
+    "label": "white stork"
+  },
+  {
+    "synset": "n02002724",
+    "label": "black stork"
+  },
+  {
+    "synset": "n02006656",
+    "label": "spoonbill"
+  },
+  {
+    "synset": "n02007558",
+    "label": "flamingo"
+  },
+  {
+    "synset": "n02009229",
+    "label": "little blue heron"
+  },
+  {
+    "synset": "n02009912",
+    "label": "American egret"
+  },
+  {
+    "synset": "n02011460",
+    "label": "bittern"
+  },
+  {
+    "synset": "n02012849",
+    "label": "crane"
+  },
+  {
+    "synset": "n02013706",
+    "label": "limpkin"
+  },
+  {
+    "synset": "n02017213",
+    "label": "European gallinule"
+  },
+  {
+    "synset": "n02018207",
+    "label": "American coot"
+  },
+  {
+    "synset": "n02018795",
+    "label": "bustard"
+  },
+  {
+    "synset": "n02025239",
+    "label": "ruddy turnstone"
+  },
+  {
+    "synset": "n02027492",
+    "label": "red-backed sandpiper"
+  },
+  {
+    "synset": "n02028035",
+    "label": "redshank"
+  },
+  {
+    "synset": "n02033041",
+    "label": "dowitcher"
+  },
+  {
+    "synset": "n02037110",
+    "label": "oystercatcher"
+  },
+  {
+    "synset": "n02051845",
+    "label": "pelican"
+  },
+  {
+    "synset": "n02056570",
+    "label": "king penguin"
+  },
+  {
+    "synset": "n02058221",
+    "label": "albatross"
+  },
+  {
+    "synset": "n02066245",
+    "label": "grey whale"
+  },
+  {
+    "synset": "n02071294",
+    "label": "killer whale"
+  },
+  {
+    "synset": "n02074367",
+    "label": "dugong"
+  },
+  {
+    "synset": "n02077923",
+    "label": "sea lion"
+  },
+  {
+    "synset": "n02085620",
+    "label": "Chihuahua"
+  },
+  {
+    "synset": "n02085782",
+    "label": "Japanese spaniel"
+  },
+  {
+    "synset": "n02085936",
+    "label": "Maltese dog"
+  },
+  {
+    "synset": "n02086079",
+    "label": "Pekinese"
+  },
+  {
+    "synset": "n02086240",
+    "label": "Shih-Tzu"
+  },
+  {
+    "synset": "n02086646",
+    "label": "Blenheim spaniel"
+  },
+  {
+    "synset": "n02086910",
+    "label": "papillon"
+  },
+  {
+    "synset": "n02087046",
+    "label": "toy terrier"
+  },
+  {
+    "synset": "n02087394",
+    "label": "Rhodesian ridgeback"
+  },
+  {
+    "synset": "n02088094",
+    "label": "Afghan hound"
+  },
+  {
+    "synset": "n02088238",
+    "label": "basset"
+  },
+  {
+    "synset": "n02088364",
+    "label": "beagle"
+  },
+  {
+    "synset": "n02088466",
+    "label": "bloodhound"
+  },
+  {
+    "synset": "n02088632",
+    "label": "bluetick"
+  },
+  {
+    "synset": "n02089078",
+    "label": "black-and-tan coonhound"
+  },
+  {
+    "synset": "n02089867",
+    "label": "Walker hound"
+  },
+  {
+    "synset": "n02089973",
+    "label": "English foxhound"
+  },
+  {
+    "synset": "n02090379",
+    "label": "redbone"
+  },
+  {
+    "synset": "n02090622",
+    "label": "borzoi"
+  },
+  {
+    "synset": "n02090721",
+    "label": "Irish wolfhound"
+  },
+  {
+    "synset": "n02091032",
+    "label": "Italian greyhound"
+  },
+  {
+    "synset": "n02091134",
+    "label": "whippet"
+  },
+  {
+    "synset": "n02091244",
+    "label": "Ibizan hound"
+  },
+  {
+    "synset": "n02091467",
+    "label": "Norwegian elkhound"
+  },
+  {
+    "synset": "n02091635",
+    "label": "otterhound"
+  },
+  {
+    "synset": "n02091831",
+    "label": "Saluki"
+  },
+  {
+    "synset": "n02092002",
+    "label": "Scottish deerhound"
+  },
+  {
+    "synset": "n02092339",
+    "label": "Weimaraner"
+  },
+  {
+    "synset": "n02093256",
+    "label": "Staffordshire bullterrier"
+  },
+  {
+    "synset": "n02093428",
+    "label": "American Staffordshire terrier"
+  },
+  {
+    "synset": "n02093647",
+    "label": "Bedlington terrier"
+  },
+  {
+    "synset": "n02093754",
+    "label": "Border terrier"
+  },
+  {
+    "synset": "n02093859",
+    "label": "Kerry blue terrier"
+  },
+  {
+    "synset": "n02093991",
+    "label": "Irish terrier"
+  },
+  {
+    "synset": "n02094114",
+    "label": "Norfolk terrier"
+  },
+  {
+    "synset": "n02094258",
+    "label": "Norwich terrier"
+  },
+  {
+    "synset": "n02094433",
+    "label": "Yorkshire terrier"
+  },
+  {
+    "synset": "n02095314",
+    "label": "wire-haired fox terrier"
+  },
+  {
+    "synset": "n02095570",
+    "label": "Lakeland terrier"
+  },
+  {
+    "synset": "n02095889",
+    "label": "Sealyham terrier"
+  },
+  {
+    "synset": "n02096051",
+    "label": "Airedale"
+  },
+  {
+    "synset": "n02096177",
+    "label": "cairn"
+  },
+  {
+    "synset": "n02096294",
+    "label": "Australian terrier"
+  },
+  {
+    "synset": "n02096437",
+    "label": "Dandie Dinmont"
+  },
+  {
+    "synset": "n02096585",
+    "label": "Boston bull"
+  },
+  {
+    "synset": "n02097047",
+    "label": "miniature schnauzer"
+  },
+  {
+    "synset": "n02097130",
+    "label": "giant schnauzer"
+  },
+  {
+    "synset": "n02097209",
+    "label": "standard schnauzer"
+  },
+  {
+    "synset": "n02097298",
+    "label": "Scotch terrier"
+  },
+  {
+    "synset": "n02097474",
+    "label": "Tibetan terrier"
+  },
+  {
+    "synset": "n02097658",
+    "label": "silky terrier"
+  },
+  {
+    "synset": "n02098105",
+    "label": "soft-coated wheaten terrier"
+  },
+  {
+    "synset": "n02098286",
+    "label": "West Highland white terrier"
+  },
+  {
+    "synset": "n02098413",
+    "label": "Lhasa"
+  },
+  {
+    "synset": "n02099267",
+    "label": "flat-coated retriever"
+  },
+  {
+    "synset": "n02099429",
+    "label": "curly-coated retriever"
+  },
+  {
+    "synset": "n02099601",
+    "label": "golden retriever"
+  },
+  {
+    "synset": "n02099712",
+    "label": "Labrador retriever"
+  },
+  {
+    "synset": "n02099849",
+    "label": "Chesapeake Bay retriever"
+  },
+  {
+    "synset": "n02100236",
+    "label": "German short-haired pointer"
+  },
+  {
+    "synset": "n02100583",
+    "label": "vizsla"
+  },
+  {
+    "synset": "n02100735",
+    "label": "English setter"
+  },
+  {
+    "synset": "n02100877",
+    "label": "Irish setter"
+  },
+  {
+    "synset": "n02101006",
+    "label": "Gordon setter"
+  },
+  {
+    "synset": "n02101388",
+    "label": "Brittany spaniel"
+  },
+  {
+    "synset": "n02101556",
+    "label": "clumber"
+  },
+  {
+    "synset": "n02102040",
+    "label": "English springer"
+  },
+  {
+    "synset": "n02102177",
+    "label": "Welsh springer spaniel"
+  },
+  {
+    "synset": "n02102318",
+    "label": "cocker spaniel"
+  },
+  {
+    "synset": "n02102480",
+    "label": "Sussex spaniel"
+  },
+  {
+    "synset": "n02102973",
+    "label": "Irish water spaniel"
+  },
+  {
+    "synset": "n02104029",
+    "label": "kuvasz"
+  },
+  {
+    "synset": "n02104365",
+    "label": "schipperke"
+  },
+  {
+    "synset": "n02105056",
+    "label": "groenendael"
+  },
+  {
+    "synset": "n02105162",
+    "label": "malinois"
+  },
+  {
+    "synset": "n02105251",
+    "label": "briard"
+  },
+  {
+    "synset": "n02105412",
+    "label": "kelpie"
+  },
+  {
+    "synset": "n02105505",
+    "label": "komondor"
+  },
+  {
+    "synset": "n02105641",
+    "label": "Old English sheepdog"
+  },
+  {
+    "synset": "n02105855",
+    "label": "Shetland sheepdog"
+  },
+  {
+    "synset": "n02106030",
+    "label": "collie"
+  },
+  {
+    "synset": "n02106166",
+    "label": "Border collie"
+  },
+  {
+    "synset": "n02106382",
+    "label": "Bouvier des Flandres"
+  },
+  {
+    "synset": "n02106550",
+    "label": "Rottweiler"
+  },
+  {
+    "synset": "n02106662",
+    "label": "German shepherd"
+  },
+  {
+    "synset": "n02107142",
+    "label": "Doberman"
+  },
+  {
+    "synset": "n02107312",
+    "label": "miniature pinscher"
+  },
+  {
+    "synset": "n02107574",
+    "label": "Greater Swiss Mountain dog"
+  },
+  {
+    "synset": "n02107683",
+    "label": "Bernese mountain dog"
+  },
+  {
+    "synset": "n02107908",
+    "label": "Appenzeller"
+  },
+  {
+    "synset": "n02108000",
+    "label": "EntleBucher"
+  },
+  {
+    "synset": "n02108089",
+    "label": "boxer"
+  },
+  {
+    "synset": "n02108422",
+    "label": "bull mastiff"
+  },
+  {
+    "synset": "n02108551",
+    "label": "Tibetan mastiff"
+  },
+  {
+    "synset": "n02108915",
+    "label": "French bulldog"
+  },
+  {
+    "synset": "n02109047",
+    "label": "Great Dane"
+  },
+  {
+    "synset": "n02109525",
+    "label": "Saint Bernard"
+  },
+  {
+    "synset": "n02109961",
+    "label": "Eskimo dog"
+  },
+  {
+    "synset": "n02110063",
+    "label": "malamute"
+  },
+  {
+    "synset": "n02110185",
+    "label": "Siberian husky"
+  },
+  {
+    "synset": "n02110341",
+    "label": "dalmatian"
+  },
+  {
+    "synset": "n02110627",
+    "label": "affenpinscher"
+  },
+  {
+    "synset": "n02110806",
+    "label": "basenji"
+  },
+  {
+    "synset": "n02110958",
+    "label": "pug"
+  },
+  {
+    "synset": "n02111129",
+    "label": "Leonberg"
+  },
+  {
+    "synset": "n02111277",
+    "label": "Newfoundland"
+  },
+  {
+    "synset": "n02111500",
+    "label": "Great Pyrenees"
+  },
+  {
+    "synset": "n02111889",
+    "label": "Samoyed"
+  },
+  {
+    "synset": "n02112018",
+    "label": "Pomeranian"
+  },
+  {
+    "synset": "n02112137",
+    "label": "chow"
+  },
+  {
+    "synset": "n02112350",
+    "label": "keeshond"
+  },
+  {
+    "synset": "n02112706",
+    "label": "Brabancon griffon"
+  },
+  {
+    "synset": "n02113023",
+    "label": "Pembroke"
+  },
+  {
+    "synset": "n02113186",
+    "label": "Cardigan"
+  },
+  {
+    "synset": "n02113624",
+    "label": "toy poodle"
+  },
+  {
+    "synset": "n02113712",
+    "label": "miniature poodle"
+  },
+  {
+    "synset": "n02113799",
+    "label": "standard poodle"
+  },
+  {
+    "synset": "n02113978",
+    "label": "Mexican hairless"
+  },
+  {
+    "synset": "n02114367",
+    "label": "timber wolf"
+  },
+  {
+    "synset": "n02114548",
+    "label": "white wolf"
+  },
+  {
+    "synset": "n02114712",
+    "label": "red wolf"
+  },
+  {
+    "synset": "n02114855",
+    "label": "coyote"
+  },
+  {
+    "synset": "n02115641",
+    "label": "dingo"
+  },
+  {
+    "synset": "n02115913",
+    "label": "dhole"
+  },
+  {
+    "synset": "n02116738",
+    "label": "African hunting dog"
+  },
+  {
+    "synset": "n02117135",
+    "label": "hyena"
+  },
+  {
+    "synset": "n02119022",
+    "label": "red fox"
+  },
+  {
+    "synset": "n02119789",
+    "label": "kit fox"
+  },
+  {
+    "synset": "n02120079",
+    "label": "Arctic fox"
+  },
+  {
+    "synset": "n02120505",
+    "label": "grey fox"
+  },
+  {
+    "synset": "n02123045",
+    "label": "tabby"
+  },
+  {
+    "synset": "n02123159",
+    "label": "tiger cat"
+  },
+  {
+    "synset": "n02123394",
+    "label": "Persian cat"
+  },
+  {
+    "synset": "n02123597",
+    "label": "Siamese cat"
+  },
+  {
+    "synset": "n02124075",
+    "label": "Egyptian cat"
+  },
+  {
+    "synset": "n02125311",
+    "label": "cougar"
+  },
+  {
+    "synset": "n02127052",
+    "label": "lynx"
+  },
+  {
+    "synset": "n02128385",
+    "label": "leopard"
+  },
+  {
+    "synset": "n02128757",
+    "label": "snow leopard"
+  },
+  {
+    "synset": "n02128925",
+    "label": "jaguar"
+  },
+  {
+    "synset": "n02129165",
+    "label": "lion"
+  },
+  {
+    "synset": "n02129604",
+    "label": "tiger"
+  },
+  {
+    "synset": "n02130308",
+    "label": "cheetah"
+  },
+  {
+    "synset": "n02132136",
+    "label": "brown bear"
+  },
+  {
+    "synset": "n02133161",
+    "label": "American black bear"
+  },
+  {
+    "synset": "n02134084",
+    "label": "ice bear"
+  },
+  {
+    "synset": "n02134418",
+    "label": "sloth bear"
+  },
+  {
+    "synset": "n02137549",
+    "label": "mongoose"
+  },
+  {
+    "synset": "n02138441",
+    "label": "meerkat"
+  },
+  {
+    "synset": "n02165105",
+    "label": "tiger beetle"
+  },
+  {
+    "synset": "n02165456",
+    "label": "ladybug"
+  },
+  {
+    "synset": "n02167151",
+    "label": "ground beetle"
+  },
+  {
+    "synset": "n02168699",
+    "label": "long-horned beetle"
+  },
+  {
+    "synset": "n02169497",
+    "label": "leaf beetle"
+  },
+  {
+    "synset": "n02172182",
+    "label": "dung beetle"
+  },
+  {
+    "synset": "n02174001",
+    "label": "rhinoceros beetle"
+  },
+  {
+    "synset": "n02177972",
+    "label": "weevil"
+  },
+  {
+    "synset": "n02190166",
+    "label": "fly"
+  },
+  {
+    "synset": "n02206856",
+    "label": "bee"
+  },
+  {
+    "synset": "n02219486",
+    "label": "ant"
+  },
+  {
+    "synset": "n02226429",
+    "label": "grasshopper"
+  },
+  {
+    "synset": "n02229544",
+    "label": "cricket"
+  },
+  {
+    "synset": "n02231487",
+    "label": "walking stick"
+  },
+  {
+    "synset": "n02233338",
+    "label": "cockroach"
+  },
+  {
+    "synset": "n02236044",
+    "label": "mantis"
+  },
+  {
+    "synset": "n02256656",
+    "label": "cicada"
+  },
+  {
+    "synset": "n02259212",
+    "label": "leafhopper"
+  },
+  {
+    "synset": "n02264363",
+    "label": "lacewing"
+  },
+  {
+    "synset": "n02268443",
+    "label": "dragonfly"
+  },
+  {
+    "synset": "n02268853",
+    "label": "damselfly"
+  },
+  {
+    "synset": "n02276258",
+    "label": "admiral"
+  },
+  {
+    "synset": "n02277742",
+    "label": "ringlet"
+  },
+  {
+    "synset": "n02279972",
+    "label": "monarch"
+  },
+  {
+    "synset": "n02280649",
+    "label": "cabbage butterfly"
+  },
+  {
+    "synset": "n02281406",
+    "label": "sulphur butterfly"
+  },
+  {
+    "synset": "n02281787",
+    "label": "lycaenid"
+  },
+  {
+    "synset": "n02317335",
+    "label": "starfish"
+  },
+  {
+    "synset": "n02319095",
+    "label": "sea urchin"
+  },
+  {
+    "synset": "n02321529",
+    "label": "sea cucumber"
+  },
+  {
+    "synset": "n02325366",
+    "label": "wood rabbit"
+  },
+  {
+    "synset": "n02326432",
+    "label": "hare"
+  },
+  {
+    "synset": "n02328150",
+    "label": "Angora"
+  },
+  {
+    "synset": "n02342885",
+    "label": "hamster"
+  },
+  {
+    "synset": "n02346627",
+    "label": "porcupine"
+  },
+  {
+    "synset": "n02356798",
+    "label": "fox squirrel"
+  },
+  {
+    "synset": "n02361337",
+    "label": "marmot"
+  },
+  {
+    "synset": "n02363005",
+    "label": "beaver"
+  },
+  {
+    "synset": "n02364673",
+    "label": "guinea pig"
+  },
+  {
+    "synset": "n02389026",
+    "label": "sorrel"
+  },
+  {
+    "synset": "n02391049",
+    "label": "zebra"
+  },
+  {
+    "synset": "n02395406",
+    "label": "hog"
+  },
+  {
+    "synset": "n02396427",
+    "label": "wild boar"
+  },
+  {
+    "synset": "n02397096",
+    "label": "warthog"
+  },
+  {
+    "synset": "n02398521",
+    "label": "hippopotamus"
+  },
+  {
+    "synset": "n02403003",
+    "label": "ox"
+  },
+  {
+    "synset": "n02408429",
+    "label": "water buffalo"
+  },
+  {
+    "synset": "n02410509",
+    "label": "bison"
+  },
+  {
+    "synset": "n02412080",
+    "label": "ram"
+  },
+  {
+    "synset": "n02415577",
+    "label": "bighorn"
+  },
+  {
+    "synset": "n02417914",
+    "label": "ibex"
+  },
+  {
+    "synset": "n02422106",
+    "label": "hartebeest"
+  },
+  {
+    "synset": "n02422699",
+    "label": "impala"
+  },
+  {
+    "synset": "n02423022",
+    "label": "gazelle"
+  },
+  {
+    "synset": "n02437312",
+    "label": "Arabian camel"
+  },
+  {
+    "synset": "n02437616",
+    "label": "llama"
+  },
+  {
+    "synset": "n02441942",
+    "label": "weasel"
+  },
+  {
+    "synset": "n02442845",
+    "label": "mink"
+  },
+  {
+    "synset": "n02443114",
+    "label": "polecat"
+  },
+  {
+    "synset": "n02443484",
+    "label": "black-footed ferret"
+  },
+  {
+    "synset": "n02444819",
+    "label": "otter"
+  },
+  {
+    "synset": "n02445715",
+    "label": "skunk"
+  },
+  {
+    "synset": "n02447366",
+    "label": "badger"
+  },
+  {
+    "synset": "n02454379",
+    "label": "armadillo"
+  },
+  {
+    "synset": "n02457408",
+    "label": "three-toed sloth"
+  },
+  {
+    "synset": "n02480495",
+    "label": "orangutan"
+  },
+  {
+    "synset": "n02480855",
+    "label": "gorilla"
+  },
+  {
+    "synset": "n02481823",
+    "label": "chimpanzee"
+  },
+  {
+    "synset": "n02483362",
+    "label": "gibbon"
+  },
+  {
+    "synset": "n02483708",
+    "label": "siamang"
+  },
+  {
+    "synset": "n02484975",
+    "label": "guenon"
+  },
+  {
+    "synset": "n02486261",
+    "label": "patas"
+  },
+  {
+    "synset": "n02486410",
+    "label": "baboon"
+  },
+  {
+    "synset": "n02487347",
+    "label": "macaque"
+  },
+  {
+    "synset": "n02488291",
+    "label": "langur"
+  },
+  {
+    "synset": "n02488702",
+    "label": "colobus"
+  },
+  {
+    "synset": "n02489166",
+    "label": "proboscis monkey"
+  },
+  {
+    "synset": "n02490219",
+    "label": "marmoset"
+  },
+  {
+    "synset": "n02492035",
+    "label": "capuchin"
+  },
+  {
+    "synset": "n02492660",
+    "label": "howler monkey"
+  },
+  {
+    "synset": "n02493509",
+    "label": "titi"
+  },
+  {
+    "synset": "n02493793",
+    "label": "spider monkey"
+  },
+  {
+    "synset": "n02494079",
+    "label": "squirrel monkey"
+  },
+  {
+    "synset": "n02497673",
+    "label": "Madagascar cat"
+  },
+  {
+    "synset": "n02500267",
+    "label": "indri"
+  },
+  {
+    "synset": "n02504013",
+    "label": "Indian elephant"
+  },
+  {
+    "synset": "n02504458",
+    "label": "African elephant"
+  },
+  {
+    "synset": "n02509815",
+    "label": "lesser panda"
+  },
+  {
+    "synset": "n02510455",
+    "label": "giant panda"
+  },
+  {
+    "synset": "n02514041",
+    "label": "barracouta"
+  },
+  {
+    "synset": "n02526121",
+    "label": "eel"
+  },
+  {
+    "synset": "n02536864",
+    "label": "coho"
+  },
+  {
+    "synset": "n02606052",
+    "label": "rock beauty"
+  },
+  {
+    "synset": "n02607072",
+    "label": "anemone fish"
+  },
+  {
+    "synset": "n02640242",
+    "label": "sturgeon"
+  },
+  {
+    "synset": "n02641379",
+    "label": "gar"
+  },
+  {
+    "synset": "n02643566",
+    "label": "lionfish"
+  },
+  {
+    "synset": "n02655020",
+    "label": "puffer"
+  },
+  {
+    "synset": "n02666196",
+    "label": "abacus"
+  },
+  {
+    "synset": "n02667093",
+    "label": "abaya"
+  },
+  {
+    "synset": "n02669723",
+    "label": "academic gown"
+  },
+  {
+    "synset": "n02672831",
+    "label": "accordion"
+  },
+  {
+    "synset": "n02676566",
+    "label": "acoustic guitar"
+  },
+  {
+    "synset": "n02687172",
+    "label": "aircraft carrier"
+  },
+  {
+    "synset": "n02690373",
+    "label": "airliner"
+  },
+  {
+    "synset": "n02692877",
+    "label": "airship"
+  },
+  {
+    "synset": "n02699494",
+    "label": "altar"
+  },
+  {
+    "synset": "n02701002",
+    "label": "ambulance"
+  },
+  {
+    "synset": "n02704792",
+    "label": "amphibian"
+  },
+  {
+    "synset": "n02708093",
+    "label": "analog clock"
+  },
+  {
+    "synset": "n02727426",
+    "label": "apiary"
+  },
+  {
+    "synset": "n02730930",
+    "label": "apron"
+  },
+  {
+    "synset": "n02747177",
+    "label": "ashcan"
+  },
+  {
+    "synset": "n02749479",
+    "label": "assault rifle"
+  },
+  {
+    "synset": "n02769748",
+    "label": "backpack"
+  },
+  {
+    "synset": "n02776631",
+    "label": "bakery"
+  },
+  {
+    "synset": "n02777292",
+    "label": "balance beam"
+  },
+  {
+    "synset": "n02782093",
+    "label": "balloon"
+  },
+  {
+    "synset": "n02783161",
+    "label": "ballpoint"
+  },
+  {
+    "synset": "n02786058",
+    "label": "Band Aid"
+  },
+  {
+    "synset": "n02787622",
+    "label": "banjo"
+  },
+  {
+    "synset": "n02788148",
+    "label": "bannister"
+  },
+  {
+    "synset": "n02790996",
+    "label": "barbell"
+  },
+  {
+    "synset": "n02791124",
+    "label": "barber chair"
+  },
+  {
+    "synset": "n02791270",
+    "label": "barbershop"
+  },
+  {
+    "synset": "n02793495",
+    "label": "barn"
+  },
+  {
+    "synset": "n02794156",
+    "label": "barometer"
+  },
+  {
+    "synset": "n02795169",
+    "label": "barrel"
+  },
+  {
+    "synset": "n02797295",
+    "label": "barrow"
+  },
+  {
+    "synset": "n02799071",
+    "label": "baseball"
+  },
+  {
+    "synset": "n02802426",
+    "label": "basketball"
+  },
+  {
+    "synset": "n02804414",
+    "label": "bassinet"
+  },
+  {
+    "synset": "n02804610",
+    "label": "bassoon"
+  },
+  {
+    "synset": "n02807133",
+    "label": "bathing cap"
+  },
+  {
+    "synset": "n02808304",
+    "label": "bath towel"
+  },
+  {
+    "synset": "n02808440",
+    "label": "bathtub"
+  },
+  {
+    "synset": "n02814533",
+    "label": "beach wagon"
+  },
+  {
+    "synset": "n02814860",
+    "label": "beacon"
+  },
+  {
+    "synset": "n02815834",
+    "label": "beaker"
+  },
+  {
+    "synset": "n02817516",
+    "label": "bearskin"
+  },
+  {
+    "synset": "n02823428",
+    "label": "beer bottle"
+  },
+  {
+    "synset": "n02823750",
+    "label": "beer glass"
+  },
+  {
+    "synset": "n02825657",
+    "label": "bell cote"
+  },
+  {
+    "synset": "n02834397",
+    "label": "bib"
+  },
+  {
+    "synset": "n02835271",
+    "label": "bicycle-built-for-two"
+  },
+  {
+    "synset": "n02837789",
+    "label": "bikini"
+  },
+  {
+    "synset": "n02840245",
+    "label": "binder"
+  },
+  {
+    "synset": "n02841315",
+    "label": "binoculars"
+  },
+  {
+    "synset": "n02843684",
+    "label": "birdhouse"
+  },
+  {
+    "synset": "n02859443",
+    "label": "boathouse"
+  },
+  {
+    "synset": "n02860847",
+    "label": "bobsled"
+  },
+  {
+    "synset": "n02865351",
+    "label": "bolo tie"
+  },
+  {
+    "synset": "n02869837",
+    "label": "bonnet"
+  },
+  {
+    "synset": "n02870880",
+    "label": "bookcase"
+  },
+  {
+    "synset": "n02871525",
+    "label": "bookshop"
+  },
+  {
+    "synset": "n02877765",
+    "label": "bottlecap"
+  },
+  {
+    "synset": "n02879718",
+    "label": "bow"
+  },
+  {
+    "synset": "n02883205",
+    "label": "bow tie"
+  },
+  {
+    "synset": "n02892201",
+    "label": "brass"
+  },
+  {
+    "synset": "n02892767",
+    "label": "brassiere"
+  },
+  {
+    "synset": "n02894605",
+    "label": "breakwater"
+  },
+  {
+    "synset": "n02895154",
+    "label": "breastplate"
+  },
+  {
+    "synset": "n02906734",
+    "label": "broom"
+  },
+  {
+    "synset": "n02909870",
+    "label": "bucket"
+  },
+  {
+    "synset": "n02910353",
+    "label": "buckle"
+  },
+  {
+    "synset": "n02916936",
+    "label": "bulletproof vest"
+  },
+  {
+    "synset": "n02917067",
+    "label": "bullet train"
+  },
+  {
+    "synset": "n02927161",
+    "label": "butcher shop"
+  },
+  {
+    "synset": "n02930766",
+    "label": "cab"
+  },
+  {
+    "synset": "n02939185",
+    "label": "caldron"
+  },
+  {
+    "synset": "n02948072",
+    "label": "candle"
+  },
+  {
+    "synset": "n02950826",
+    "label": "cannon"
+  },
+  {
+    "synset": "n02951358",
+    "label": "canoe"
+  },
+  {
+    "synset": "n02951585",
+    "label": "can opener"
+  },
+  {
+    "synset": "n02963159",
+    "label": "cardigan"
+  },
+  {
+    "synset": "n02965783",
+    "label": "car mirror"
+  },
+  {
+    "synset": "n02966193",
+    "label": "carousel"
+  },
+  {
+    "synset": "n02966687",
+    "label": "carpenter's kit"
+  },
+  {
+    "synset": "n02971356",
+    "label": "carton"
+  },
+  {
+    "synset": "n02974003",
+    "label": "car wheel"
+  },
+  {
+    "synset": "n02977058",
+    "label": "cash machine"
+  },
+  {
+    "synset": "n02978881",
+    "label": "cassette"
+  },
+  {
+    "synset": "n02979186",
+    "label": "cassette player"
+  },
+  {
+    "synset": "n02980441",
+    "label": "castle"
+  },
+  {
+    "synset": "n02981792",
+    "label": "catamaran"
+  },
+  {
+    "synset": "n02988304",
+    "label": "CD player"
+  },
+  {
+    "synset": "n02992211",
+    "label": "cello"
+  },
+  {
+    "synset": "n02992529",
+    "label": "cellular telephone"
+  },
+  {
+    "synset": "n02999410",
+    "label": "chain"
+  },
+  {
+    "synset": "n03000134",
+    "label": "chainlink fence"
+  },
+  {
+    "synset": "n03000247",
+    "label": "chain mail"
+  },
+  {
+    "synset": "n03000684",
+    "label": "chain saw"
+  },
+  {
+    "synset": "n03014705",
+    "label": "chest"
+  },
+  {
+    "synset": "n03016953",
+    "label": "chiffonier"
+  },
+  {
+    "synset": "n03017168",
+    "label": "chime"
+  },
+  {
+    "synset": "n03018349",
+    "label": "china cabinet"
+  },
+  {
+    "synset": "n03026506",
+    "label": "Christmas stocking"
+  },
+  {
+    "synset": "n03028079",
+    "label": "church"
+  },
+  {
+    "synset": "n03032252",
+    "label": "cinema"
+  },
+  {
+    "synset": "n03041632",
+    "label": "cleaver"
+  },
+  {
+    "synset": "n03042490",
+    "label": "cliff dwelling"
+  },
+  {
+    "synset": "n03045698",
+    "label": "cloak"
+  },
+  {
+    "synset": "n03047690",
+    "label": "clog"
+  },
+  {
+    "synset": "n03062245",
+    "label": "cocktail shaker"
+  },
+  {
+    "synset": "n03063599",
+    "label": "coffee mug"
+  },
+  {
+    "synset": "n03063689",
+    "label": "coffeepot"
+  },
+  {
+    "synset": "n03065424",
+    "label": "coil"
+  },
+  {
+    "synset": "n03075370",
+    "label": "combination lock"
+  },
+  {
+    "synset": "n03085013",
+    "label": "computer keyboard"
+  },
+  {
+    "synset": "n03089624",
+    "label": "confectionery"
+  },
+  {
+    "synset": "n03095699",
+    "label": "container ship"
+  },
+  {
+    "synset": "n03100240",
+    "label": "convertible"
+  },
+  {
+    "synset": "n03109150",
+    "label": "corkscrew"
+  },
+  {
+    "synset": "n03110669",
+    "label": "cornet"
+  },
+  {
+    "synset": "n03124043",
+    "label": "cowboy boot"
+  },
+  {
+    "synset": "n03124170",
+    "label": "cowboy hat"
+  },
+  {
+    "synset": "n03125729",
+    "label": "cradle"
+  },
+  {
+    "synset": "n03126707",
+    "label": "crane"
+  },
+  {
+    "synset": "n03127747",
+    "label": "crash helmet"
+  },
+  {
+    "synset": "n03127925",
+    "label": "crate"
+  },
+  {
+    "synset": "n03131574",
+    "label": "crib"
+  },
+  {
+    "synset": "n03133878",
+    "label": "Crock Pot"
+  },
+  {
+    "synset": "n03134739",
+    "label": "croquet ball"
+  },
+  {
+    "synset": "n03141823",
+    "label": "crutch"
+  },
+  {
+    "synset": "n03146219",
+    "label": "cuirass"
+  },
+  {
+    "synset": "n03160309",
+    "label": "dam"
+  },
+  {
+    "synset": "n03179701",
+    "label": "desk"
+  },
+  {
+    "synset": "n03180011",
+    "label": "desktop computer"
+  },
+  {
+    "synset": "n03187595",
+    "label": "dial telephone"
+  },
+  {
+    "synset": "n03188531",
+    "label": "diaper"
+  },
+  {
+    "synset": "n03196217",
+    "label": "digital clock"
+  },
+  {
+    "synset": "n03197337",
+    "label": "digital watch"
+  },
+  {
+    "synset": "n03201208",
+    "label": "dining table"
+  },
+  {
+    "synset": "n03207743",
+    "label": "dishrag"
+  },
+  {
+    "synset": "n03207941",
+    "label": "dishwasher"
+  },
+  {
+    "synset": "n03208938",
+    "label": "disk brake"
+  },
+  {
+    "synset": "n03216828",
+    "label": "dock"
+  },
+  {
+    "synset": "n03218198",
+    "label": "dogsled"
+  },
+  {
+    "synset": "n03220513",
+    "label": "dome"
+  },
+  {
+    "synset": "n03223299",
+    "label": "doormat"
+  },
+  {
+    "synset": "n03240683",
+    "label": "drilling platform"
+  },
+  {
+    "synset": "n03249569",
+    "label": "drum"
+  },
+  {
+    "synset": "n03250847",
+    "label": "drumstick"
+  },
+  {
+    "synset": "n03255030",
+    "label": "dumbbell"
+  },
+  {
+    "synset": "n03259280",
+    "label": "Dutch oven"
+  },
+  {
+    "synset": "n03271574",
+    "label": "electric fan"
+  },
+  {
+    "synset": "n03272010",
+    "label": "electric guitar"
+  },
+  {
+    "synset": "n03272562",
+    "label": "electric locomotive"
+  },
+  {
+    "synset": "n03290653",
+    "label": "entertainment center"
+  },
+  {
+    "synset": "n03291819",
+    "label": "envelope"
+  },
+  {
+    "synset": "n03297495",
+    "label": "espresso maker"
+  },
+  {
+    "synset": "n03314780",
+    "label": "face powder"
+  },
+  {
+    "synset": "n03325584",
+    "label": "feather boa"
+  },
+  {
+    "synset": "n03337140",
+    "label": "file"
+  },
+  {
+    "synset": "n03344393",
+    "label": "fireboat"
+  },
+  {
+    "synset": "n03345487",
+    "label": "fire engine"
+  },
+  {
+    "synset": "n03347037",
+    "label": "fire screen"
+  },
+  {
+    "synset": "n03355925",
+    "label": "flagpole"
+  },
+  {
+    "synset": "n03372029",
+    "label": "flute"
+  },
+  {
+    "synset": "n03376595",
+    "label": "folding chair"
+  },
+  {
+    "synset": "n03379051",
+    "label": "football helmet"
+  },
+  {
+    "synset": "n03384352",
+    "label": "forklift"
+  },
+  {
+    "synset": "n03388043",
+    "label": "fountain"
+  },
+  {
+    "synset": "n03388183",
+    "label": "fountain pen"
+  },
+  {
+    "synset": "n03388549",
+    "label": "four-poster"
+  },
+  {
+    "synset": "n03393912",
+    "label": "freight car"
+  },
+  {
+    "synset": "n03394916",
+    "label": "French horn"
+  },
+  {
+    "synset": "n03400231",
+    "label": "frying pan"
+  },
+  {
+    "synset": "n03404251",
+    "label": "fur coat"
+  },
+  {
+    "synset": "n03417042",
+    "label": "garbage truck"
+  },
+  {
+    "synset": "n03424325",
+    "label": "gasmask"
+  },
+  {
+    "synset": "n03425413",
+    "label": "gas pump"
+  },
+  {
+    "synset": "n03443371",
+    "label": "goblet"
+  },
+  {
+    "synset": "n03444034",
+    "label": "go-kart"
+  },
+  {
+    "synset": "n03445777",
+    "label": "golf ball"
+  },
+  {
+    "synset": "n03445924",
+    "label": "golfcart"
+  },
+  {
+    "synset": "n03447447",
+    "label": "gondola"
+  },
+  {
+    "synset": "n03447721",
+    "label": "gong"
+  },
+  {
+    "synset": "n03450230",
+    "label": "gown"
+  },
+  {
+    "synset": "n03452741",
+    "label": "grand piano"
+  },
+  {
+    "synset": "n03457902",
+    "label": "greenhouse"
+  },
+  {
+    "synset": "n03459775",
+    "label": "grille"
+  },
+  {
+    "synset": "n03461385",
+    "label": "grocery store"
+  },
+  {
+    "synset": "n03467068",
+    "label": "guillotine"
+  },
+  {
+    "synset": "n03476684",
+    "label": "hair slide"
+  },
+  {
+    "synset": "n03476991",
+    "label": "hair spray"
+  },
+  {
+    "synset": "n03478589",
+    "label": "half track"
+  },
+  {
+    "synset": "n03481172",
+    "label": "hammer"
+  },
+  {
+    "synset": "n03482405",
+    "label": "hamper"
+  },
+  {
+    "synset": "n03483316",
+    "label": "hand blower"
+  },
+  {
+    "synset": "n03485407",
+    "label": "hand-held computer"
+  },
+  {
+    "synset": "n03485794",
+    "label": "handkerchief"
+  },
+  {
+    "synset": "n03492542",
+    "label": "hard disc"
+  },
+  {
+    "synset": "n03494278",
+    "label": "harmonica"
+  },
+  {
+    "synset": "n03495258",
+    "label": "harp"
+  },
+  {
+    "synset": "n03496892",
+    "label": "harvester"
+  },
+  {
+    "synset": "n03498962",
+    "label": "hatchet"
+  },
+  {
+    "synset": "n03527444",
+    "label": "holster"
+  },
+  {
+    "synset": "n03529860",
+    "label": "home theater"
+  },
+  {
+    "synset": "n03530642",
+    "label": "honeycomb"
+  },
+  {
+    "synset": "n03532672",
+    "label": "hook"
+  },
+  {
+    "synset": "n03534580",
+    "label": "hoopskirt"
+  },
+  {
+    "synset": "n03535780",
+    "label": "horizontal bar"
+  },
+  {
+    "synset": "n03538406",
+    "label": "horse cart"
+  },
+  {
+    "synset": "n03544143",
+    "label": "hourglass"
+  },
+  {
+    "synset": "n03584254",
+    "label": "iPod"
+  },
+  {
+    "synset": "n03584829",
+    "label": "iron"
+  },
+  {
+    "synset": "n03590841",
+    "label": "jack-o'-lantern"
+  },
+  {
+    "synset": "n03594734",
+    "label": "jean"
+  },
+  {
+    "synset": "n03594945",
+    "label": "jeep"
+  },
+  {
+    "synset": "n03595614",
+    "label": "jersey"
+  },
+  {
+    "synset": "n03598930",
+    "label": "jigsaw puzzle"
+  },
+  {
+    "synset": "n03599486",
+    "label": "jinrikisha"
+  },
+  {
+    "synset": "n03602883",
+    "label": "joystick"
+  },
+  {
+    "synset": "n03617480",
+    "label": "kimono"
+  },
+  {
+    "synset": "n03623198",
+    "label": "knee pad"
+  },
+  {
+    "synset": "n03627232",
+    "label": "knot"
+  },
+  {
+    "synset": "n03630383",
+    "label": "lab coat"
+  },
+  {
+    "synset": "n03633091",
+    "label": "ladle"
+  },
+  {
+    "synset": "n03637318",
+    "label": "lampshade"
+  },
+  {
+    "synset": "n03642806",
+    "label": "laptop"
+  },
+  {
+    "synset": "n03649909",
+    "label": "lawn mower"
+  },
+  {
+    "synset": "n03657121",
+    "label": "lens cap"
+  },
+  {
+    "synset": "n03658185",
+    "label": "letter opener"
+  },
+  {
+    "synset": "n03661043",
+    "label": "library"
+  },
+  {
+    "synset": "n03662601",
+    "label": "lifeboat"
+  },
+  {
+    "synset": "n03666591",
+    "label": "lighter"
+  },
+  {
+    "synset": "n03670208",
+    "label": "limousine"
+  },
+  {
+    "synset": "n03673027",
+    "label": "liner"
+  },
+  {
+    "synset": "n03676483",
+    "label": "lipstick"
+  },
+  {
+    "synset": "n03680355",
+    "label": "Loafer"
+  },
+  {
+    "synset": "n03690938",
+    "label": "lotion"
+  },
+  {
+    "synset": "n03691459",
+    "label": "loudspeaker"
+  },
+  {
+    "synset": "n03692522",
+    "label": "loupe"
+  },
+  {
+    "synset": "n03697007",
+    "label": "lumbermill"
+  },
+  {
+    "synset": "n03706229",
+    "label": "magnetic compass"
+  },
+  {
+    "synset": "n03709823",
+    "label": "mailbag"
+  },
+  {
+    "synset": "n03710193",
+    "label": "mailbox"
+  },
+  {
+    "synset": "n03710637",
+    "label": "maillot"
+  },
+  {
+    "synset": "n03710721",
+    "label": "maillot"
+  },
+  {
+    "synset": "n03717622",
+    "label": "manhole cover"
+  },
+  {
+    "synset": "n03720891",
+    "label": "maraca"
+  },
+  {
+    "synset": "n03721384",
+    "label": "marimba"
+  },
+  {
+    "synset": "n03724870",
+    "label": "mask"
+  },
+  {
+    "synset": "n03729826",
+    "label": "matchstick"
+  },
+  {
+    "synset": "n03733131",
+    "label": "maypole"
+  },
+  {
+    "synset": "n03733281",
+    "label": "maze"
+  },
+  {
+    "synset": "n03733805",
+    "label": "measuring cup"
+  },
+  {
+    "synset": "n03742115",
+    "label": "medicine chest"
+  },
+  {
+    "synset": "n03743016",
+    "label": "megalith"
+  },
+  {
+    "synset": "n03759954",
+    "label": "microphone"
+  },
+  {
+    "synset": "n03761084",
+    "label": "microwave"
+  },
+  {
+    "synset": "n03763968",
+    "label": "military uniform"
+  },
+  {
+    "synset": "n03764736",
+    "label": "milk can"
+  },
+  {
+    "synset": "n03769881",
+    "label": "minibus"
+  },
+  {
+    "synset": "n03770439",
+    "label": "miniskirt"
+  },
+  {
+    "synset": "n03770679",
+    "label": "minivan"
+  },
+  {
+    "synset": "n03773504",
+    "label": "missile"
+  },
+  {
+    "synset": "n03775071",
+    "label": "mitten"
+  },
+  {
+    "synset": "n03775546",
+    "label": "mixing bowl"
+  },
+  {
+    "synset": "n03776460",
+    "label": "mobile home"
+  },
+  {
+    "synset": "n03777568",
+    "label": "Model T"
+  },
+  {
+    "synset": "n03777754",
+    "label": "modem"
+  },
+  {
+    "synset": "n03781244",
+    "label": "monastery"
+  },
+  {
+    "synset": "n03782006",
+    "label": "monitor"
+  },
+  {
+    "synset": "n03785016",
+    "label": "moped"
+  },
+  {
+    "synset": "n03786901",
+    "label": "mortar"
+  },
+  {
+    "synset": "n03787032",
+    "label": "mortarboard"
+  },
+  {
+    "synset": "n03788195",
+    "label": "mosque"
+  },
+  {
+    "synset": "n03788365",
+    "label": "mosquito net"
+  },
+  {
+    "synset": "n03791053",
+    "label": "motor scooter"
+  },
+  {
+    "synset": "n03792782",
+    "label": "mountain bike"
+  },
+  {
+    "synset": "n03792972",
+    "label": "mountain tent"
+  },
+  {
+    "synset": "n03793489",
+    "label": "mouse"
+  },
+  {
+    "synset": "n03794056",
+    "label": "mousetrap"
+  },
+  {
+    "synset": "n03796401",
+    "label": "moving van"
+  },
+  {
+    "synset": "n03803284",
+    "label": "muzzle"
+  },
+  {
+    "synset": "n03804744",
+    "label": "nail"
+  },
+  {
+    "synset": "n03814639",
+    "label": "neck brace"
+  },
+  {
+    "synset": "n03814906",
+    "label": "necklace"
+  },
+  {
+    "synset": "n03825788",
+    "label": "nipple"
+  },
+  {
+    "synset": "n03832673",
+    "label": "notebook"
+  },
+  {
+    "synset": "n03837869",
+    "label": "obelisk"
+  },
+  {
+    "synset": "n03838899",
+    "label": "oboe"
+  },
+  {
+    "synset": "n03840681",
+    "label": "ocarina"
+  },
+  {
+    "synset": "n03841143",
+    "label": "odometer"
+  },
+  {
+    "synset": "n03843555",
+    "label": "oil filter"
+  },
+  {
+    "synset": "n03854065",
+    "label": "organ"
+  },
+  {
+    "synset": "n03857828",
+    "label": "oscilloscope"
+  },
+  {
+    "synset": "n03866082",
+    "label": "overskirt"
+  },
+  {
+    "synset": "n03868242",
+    "label": "oxcart"
+  },
+  {
+    "synset": "n03868863",
+    "label": "oxygen mask"
+  },
+  {
+    "synset": "n03871628",
+    "label": "packet"
+  },
+  {
+    "synset": "n03873416",
+    "label": "paddle"
+  },
+  {
+    "synset": "n03874293",
+    "label": "paddlewheel"
+  },
+  {
+    "synset": "n03874599",
+    "label": "padlock"
+  },
+  {
+    "synset": "n03876231",
+    "label": "paintbrush"
+  },
+  {
+    "synset": "n03877472",
+    "label": "pajama"
+  },
+  {
+    "synset": "n03877845",
+    "label": "palace"
+  },
+  {
+    "synset": "n03884397",
+    "label": "panpipe"
+  },
+  {
+    "synset": "n03887697",
+    "label": "paper towel"
+  },
+  {
+    "synset": "n03888257",
+    "label": "parachute"
+  },
+  {
+    "synset": "n03888605",
+    "label": "parallel bars"
+  },
+  {
+    "synset": "n03891251",
+    "label": "park bench"
+  },
+  {
+    "synset": "n03891332",
+    "label": "parking meter"
+  },
+  {
+    "synset": "n03895866",
+    "label": "passenger car"
+  },
+  {
+    "synset": "n03899768",
+    "label": "patio"
+  },
+  {
+    "synset": "n03902125",
+    "label": "pay-phone"
+  },
+  {
+    "synset": "n03903868",
+    "label": "pedestal"
+  },
+  {
+    "synset": "n03908618",
+    "label": "pencil box"
+  },
+  {
+    "synset": "n03908714",
+    "label": "pencil sharpener"
+  },
+  {
+    "synset": "n03916031",
+    "label": "perfume"
+  },
+  {
+    "synset": "n03920288",
+    "label": "Petri dish"
+  },
+  {
+    "synset": "n03924679",
+    "label": "photocopier"
+  },
+  {
+    "synset": "n03929660",
+    "label": "pick"
+  },
+  {
+    "synset": "n03929855",
+    "label": "pickelhaube"
+  },
+  {
+    "synset": "n03930313",
+    "label": "picket fence"
+  },
+  {
+    "synset": "n03930630",
+    "label": "pickup"
+  },
+  {
+    "synset": "n03933933",
+    "label": "pier"
+  },
+  {
+    "synset": "n03935335",
+    "label": "piggy bank"
+  },
+  {
+    "synset": "n03937543",
+    "label": "pill bottle"
+  },
+  {
+    "synset": "n03938244",
+    "label": "pillow"
+  },
+  {
+    "synset": "n03942813",
+    "label": "ping-pong ball"
+  },
+  {
+    "synset": "n03944341",
+    "label": "pinwheel"
+  },
+  {
+    "synset": "n03947888",
+    "label": "pirate"
+  },
+  {
+    "synset": "n03950228",
+    "label": "pitcher"
+  },
+  {
+    "synset": "n03954731",
+    "label": "plane"
+  },
+  {
+    "synset": "n03956157",
+    "label": "planetarium"
+  },
+  {
+    "synset": "n03958227",
+    "label": "plastic bag"
+  },
+  {
+    "synset": "n03961711",
+    "label": "plate rack"
+  },
+  {
+    "synset": "n03967562",
+    "label": "plow"
+  },
+  {
+    "synset": "n03970156",
+    "label": "plunger"
+  },
+  {
+    "synset": "n03976467",
+    "label": "Polaroid camera"
+  },
+  {
+    "synset": "n03976657",
+    "label": "pole"
+  },
+  {
+    "synset": "n03977966",
+    "label": "police van"
+  },
+  {
+    "synset": "n03980874",
+    "label": "poncho"
+  },
+  {
+    "synset": "n03982430",
+    "label": "pool table"
+  },
+  {
+    "synset": "n03983396",
+    "label": "pop bottle"
+  },
+  {
+    "synset": "n03991062",
+    "label": "pot"
+  },
+  {
+    "synset": "n03992509",
+    "label": "potter's wheel"
+  },
+  {
+    "synset": "n03995372",
+    "label": "power drill"
+  },
+  {
+    "synset": "n03998194",
+    "label": "prayer rug"
+  },
+  {
+    "synset": "n04004767",
+    "label": "printer"
+  },
+  {
+    "synset": "n04005630",
+    "label": "prison"
+  },
+  {
+    "synset": "n04008634",
+    "label": "projectile"
+  },
+  {
+    "synset": "n04009552",
+    "label": "projector"
+  },
+  {
+    "synset": "n04019541",
+    "label": "puck"
+  },
+  {
+    "synset": "n04023962",
+    "label": "punching bag"
+  },
+  {
+    "synset": "n04026417",
+    "label": "purse"
+  },
+  {
+    "synset": "n04033901",
+    "label": "quill"
+  },
+  {
+    "synset": "n04033995",
+    "label": "quilt"
+  },
+  {
+    "synset": "n04037443",
+    "label": "racer"
+  },
+  {
+    "synset": "n04039381",
+    "label": "racket"
+  },
+  {
+    "synset": "n04040759",
+    "label": "radiator"
+  },
+  {
+    "synset": "n04041544",
+    "label": "radio"
+  },
+  {
+    "synset": "n04044716",
+    "label": "radio telescope"
+  },
+  {
+    "synset": "n04049303",
+    "label": "rain barrel"
+  },
+  {
+    "synset": "n04065272",
+    "label": "recreational vehicle"
+  },
+  {
+    "synset": "n04067472",
+    "label": "reel"
+  },
+  {
+    "synset": "n04069434",
+    "label": "reflex camera"
+  },
+  {
+    "synset": "n04070727",
+    "label": "refrigerator"
+  },
+  {
+    "synset": "n04074963",
+    "label": "remote control"
+  },
+  {
+    "synset": "n04081281",
+    "label": "restaurant"
+  },
+  {
+    "synset": "n04086273",
+    "label": "revolver"
+  },
+  {
+    "synset": "n04090263",
+    "label": "rifle"
+  },
+  {
+    "synset": "n04099969",
+    "label": "rocking chair"
+  },
+  {
+    "synset": "n04111531",
+    "label": "rotisserie"
+  },
+  {
+    "synset": "n04116512",
+    "label": "rubber eraser"
+  },
+  {
+    "synset": "n04118538",
+    "label": "rugby ball"
+  },
+  {
+    "synset": "n04118776",
+    "label": "rule"
+  },
+  {
+    "synset": "n04120489",
+    "label": "running shoe"
+  },
+  {
+    "synset": "n04125021",
+    "label": "safe"
+  },
+  {
+    "synset": "n04127249",
+    "label": "safety pin"
+  },
+  {
+    "synset": "n04131690",
+    "label": "saltshaker"
+  },
+  {
+    "synset": "n04133789",
+    "label": "sandal"
+  },
+  {
+    "synset": "n04136333",
+    "label": "sarong"
+  },
+  {
+    "synset": "n04141076",
+    "label": "sax"
+  },
+  {
+    "synset": "n04141327",
+    "label": "scabbard"
+  },
+  {
+    "synset": "n04141975",
+    "label": "scale"
+  },
+  {
+    "synset": "n04146614",
+    "label": "school bus"
+  },
+  {
+    "synset": "n04147183",
+    "label": "schooner"
+  },
+  {
+    "synset": "n04149813",
+    "label": "scoreboard"
+  },
+  {
+    "synset": "n04152593",
+    "label": "screen"
+  },
+  {
+    "synset": "n04153751",
+    "label": "screw"
+  },
+  {
+    "synset": "n04154565",
+    "label": "screwdriver"
+  },
+  {
+    "synset": "n04162706",
+    "label": "seat belt"
+  },
+  {
+    "synset": "n04179913",
+    "label": "sewing machine"
+  },
+  {
+    "synset": "n04192698",
+    "label": "shield"
+  },
+  {
+    "synset": "n04200800",
+    "label": "shoe shop"
+  },
+  {
+    "synset": "n04201297",
+    "label": "shoji"
+  },
+  {
+    "synset": "n04204238",
+    "label": "shopping basket"
+  },
+  {
+    "synset": "n04204347",
+    "label": "shopping cart"
+  },
+  {
+    "synset": "n04208210",
+    "label": "shovel"
+  },
+  {
+    "synset": "n04209133",
+    "label": "shower cap"
+  },
+  {
+    "synset": "n04209239",
+    "label": "shower curtain"
+  },
+  {
+    "synset": "n04228054",
+    "label": "ski"
+  },
+  {
+    "synset": "n04229816",
+    "label": "ski mask"
+  },
+  {
+    "synset": "n04235860",
+    "label": "sleeping bag"
+  },
+  {
+    "synset": "n04238763",
+    "label": "slide rule"
+  },
+  {
+    "synset": "n04239074",
+    "label": "sliding door"
+  },
+  {
+    "synset": "n04243546",
+    "label": "slot"
+  },
+  {
+    "synset": "n04251144",
+    "label": "snorkel"
+  },
+  {
+    "synset": "n04252077",
+    "label": "snowmobile"
+  },
+  {
+    "synset": "n04252225",
+    "label": "snowplow"
+  },
+  {
+    "synset": "n04254120",
+    "label": "soap dispenser"
+  },
+  {
+    "synset": "n04254680",
+    "label": "soccer ball"
+  },
+  {
+    "synset": "n04254777",
+    "label": "sock"
+  },
+  {
+    "synset": "n04258138",
+    "label": "solar dish"
+  },
+  {
+    "synset": "n04259630",
+    "label": "sombrero"
+  },
+  {
+    "synset": "n04263257",
+    "label": "soup bowl"
+  },
+  {
+    "synset": "n04264628",
+    "label": "space bar"
+  },
+  {
+    "synset": "n04265275",
+    "label": "space heater"
+  },
+  {
+    "synset": "n04266014",
+    "label": "space shuttle"
+  },
+  {
+    "synset": "n04270147",
+    "label": "spatula"
+  },
+  {
+    "synset": "n04273569",
+    "label": "speedboat"
+  },
+  {
+    "synset": "n04275548",
+    "label": "spider web"
+  },
+  {
+    "synset": "n04277352",
+    "label": "spindle"
+  },
+  {
+    "synset": "n04285008",
+    "label": "sports car"
+  },
+  {
+    "synset": "n04286575",
+    "label": "spotlight"
+  },
+  {
+    "synset": "n04296562",
+    "label": "stage"
+  },
+  {
+    "synset": "n04310018",
+    "label": "steam locomotive"
+  },
+  {
+    "synset": "n04311004",
+    "label": "steel arch bridge"
+  },
+  {
+    "synset": "n04311174",
+    "label": "steel drum"
+  },
+  {
+    "synset": "n04317175",
+    "label": "stethoscope"
+  },
+  {
+    "synset": "n04325704",
+    "label": "stole"
+  },
+  {
+    "synset": "n04326547",
+    "label": "stone wall"
+  },
+  {
+    "synset": "n04328186",
+    "label": "stopwatch"
+  },
+  {
+    "synset": "n04330267",
+    "label": "stove"
+  },
+  {
+    "synset": "n04332243",
+    "label": "strainer"
+  },
+  {
+    "synset": "n04335435",
+    "label": "streetcar"
+  },
+  {
+    "synset": "n04336792",
+    "label": "stretcher"
+  },
+  {
+    "synset": "n04344873",
+    "label": "studio couch"
+  },
+  {
+    "synset": "n04346328",
+    "label": "stupa"
+  },
+  {
+    "synset": "n04347754",
+    "label": "submarine"
+  },
+  {
+    "synset": "n04350905",
+    "label": "suit"
+  },
+  {
+    "synset": "n04355338",
+    "label": "sundial"
+  },
+  {
+    "synset": "n04355933",
+    "label": "sunglass"
+  },
+  {
+    "synset": "n04356056",
+    "label": "sunglasses"
+  },
+  {
+    "synset": "n04357314",
+    "label": "sunscreen"
+  },
+  {
+    "synset": "n04366367",
+    "label": "suspension bridge"
+  },
+  {
+    "synset": "n04367480",
+    "label": "swab"
+  },
+  {
+    "synset": "n04370456",
+    "label": "sweatshirt"
+  },
+  {
+    "synset": "n04371430",
+    "label": "swimming trunks"
+  },
+  {
+    "synset": "n04371774",
+    "label": "swing"
+  },
+  {
+    "synset": "n04372370",
+    "label": "switch"
+  },
+  {
+    "synset": "n04376876",
+    "label": "syringe"
+  },
+  {
+    "synset": "n04380533",
+    "label": "table lamp"
+  },
+  {
+    "synset": "n04389033",
+    "label": "tank"
+  },
+  {
+    "synset": "n04392985",
+    "label": "tape player"
+  },
+  {
+    "synset": "n04398044",
+    "label": "teapot"
+  },
+  {
+    "synset": "n04399382",
+    "label": "teddy"
+  },
+  {
+    "synset": "n04404412",
+    "label": "television"
+  },
+  {
+    "synset": "n04409515",
+    "label": "tennis ball"
+  },
+  {
+    "synset": "n04417672",
+    "label": "thatch"
+  },
+  {
+    "synset": "n04418357",
+    "label": "theater curtain"
+  },
+  {
+    "synset": "n04423845",
+    "label": "thimble"
+  },
+  {
+    "synset": "n04428191",
+    "label": "thresher"
+  },
+  {
+    "synset": "n04429376",
+    "label": "throne"
+  },
+  {
+    "synset": "n04435653",
+    "label": "tile roof"
+  },
+  {
+    "synset": "n04442312",
+    "label": "toaster"
+  },
+  {
+    "synset": "n04443257",
+    "label": "tobacco shop"
+  },
+  {
+    "synset": "n04447861",
+    "label": "toilet seat"
+  },
+  {
+    "synset": "n04456115",
+    "label": "torch"
+  },
+  {
+    "synset": "n04458633",
+    "label": "totem pole"
+  },
+  {
+    "synset": "n04461696",
+    "label": "tow truck"
+  },
+  {
+    "synset": "n04462240",
+    "label": "toyshop"
+  },
+  {
+    "synset": "n04465501",
+    "label": "tractor"
+  },
+  {
+    "synset": "n04467665",
+    "label": "trailer truck"
+  },
+  {
+    "synset": "n04476259",
+    "label": "tray"
+  },
+  {
+    "synset": "n04479046",
+    "label": "trench coat"
+  },
+  {
+    "synset": "n04482393",
+    "label": "tricycle"
+  },
+  {
+    "synset": "n04483307",
+    "label": "trimaran"
+  },
+  {
+    "synset": "n04485082",
+    "label": "tripod"
+  },
+  {
+    "synset": "n04486054",
+    "label": "triumphal arch"
+  },
+  {
+    "synset": "n04487081",
+    "label": "trolleybus"
+  },
+  {
+    "synset": "n04487394",
+    "label": "trombone"
+  },
+  {
+    "synset": "n04493381",
+    "label": "tub"
+  },
+  {
+    "synset": "n04501370",
+    "label": "turnstile"
+  },
+  {
+    "synset": "n04505470",
+    "label": "typewriter keyboard"
+  },
+  {
+    "synset": "n04507155",
+    "label": "umbrella"
+  },
+  {
+    "synset": "n04509417",
+    "label": "unicycle"
+  },
+  {
+    "synset": "n04515003",
+    "label": "upright"
+  },
+  {
+    "synset": "n04517823",
+    "label": "vacuum"
+  },
+  {
+    "synset": "n04522168",
+    "label": "vase"
+  },
+  {
+    "synset": "n04523525",
+    "label": "vault"
+  },
+  {
+    "synset": "n04525038",
+    "label": "velvet"
+  },
+  {
+    "synset": "n04525305",
+    "label": "vending machine"
+  },
+  {
+    "synset": "n04532106",
+    "label": "vestment"
+  },
+  {
+    "synset": "n04532670",
+    "label": "viaduct"
+  },
+  {
+    "synset": "n04536866",
+    "label": "violin"
+  },
+  {
+    "synset": "n04540053",
+    "label": "volleyball"
+  },
+  {
+    "synset": "n04542943",
+    "label": "waffle iron"
+  },
+  {
+    "synset": "n04548280",
+    "label": "wall clock"
+  },
+  {
+    "synset": "n04548362",
+    "label": "wallet"
+  },
+  {
+    "synset": "n04550184",
+    "label": "wardrobe"
+  },
+  {
+    "synset": "n04552348",
+    "label": "warplane"
+  },
+  {
+    "synset": "n04553703",
+    "label": "washbasin"
+  },
+  {
+    "synset": "n04554684",
+    "label": "washer"
+  },
+  {
+    "synset": "n04557648",
+    "label": "water bottle"
+  },
+  {
+    "synset": "n04560804",
+    "label": "water jug"
+  },
+  {
+    "synset": "n04562935",
+    "label": "water tower"
+  },
+  {
+    "synset": "n04579145",
+    "label": "whiskey jug"
+  },
+  {
+    "synset": "n04579432",
+    "label": "whistle"
+  },
+  {
+    "synset": "n04584207",
+    "label": "wig"
+  },
+  {
+    "synset": "n04589890",
+    "label": "window screen"
+  },
+  {
+    "synset": "n04590129",
+    "label": "window shade"
+  },
+  {
+    "synset": "n04591157",
+    "label": "Windsor tie"
+  },
+  {
+    "synset": "n04591713",
+    "label": "wine bottle"
+  },
+  {
+    "synset": "n04592741",
+    "label": "wing"
+  },
+  {
+    "synset": "n04596742",
+    "label": "wok"
+  },
+  {
+    "synset": "n04597913",
+    "label": "wooden spoon"
+  },
+  {
+    "synset": "n04599235",
+    "label": "wool"
+  },
+  {
+    "synset": "n04604644",
+    "label": "worm fence"
+  },
+  {
+    "synset": "n04606251",
+    "label": "wreck"
+  },
+  {
+    "synset": "n04612504",
+    "label": "yawl"
+  },
+  {
+    "synset": "n04613696",
+    "label": "yurt"
+  },
+  {
+    "synset": "n06359193",
+    "label": "web site"
+  },
+  {
+    "synset": "n06596364",
+    "label": "comic book"
+  },
+  {
+    "synset": "n06785654",
+    "label": "crossword puzzle"
+  },
+  {
+    "synset": "n06794110",
+    "label": "street sign"
+  },
+  {
+    "synset": "n06874185",
+    "label": "traffic light"
+  },
+  {
+    "synset": "n07248320",
+    "label": "book jacket"
+  },
+  {
+    "synset": "n07565083",
+    "label": "menu"
+  },
+  {
+    "synset": "n07579787",
+    "label": "plate"
+  },
+  {
+    "synset": "n07583066",
+    "label": "guacamole"
+  },
+  {
+    "synset": "n07584110",
+    "label": "consomme"
+  },
+  {
+    "synset": "n07590611",
+    "label": "hot pot"
+  },
+  {
+    "synset": "n07613480",
+    "label": "trifle"
+  },
+  {
+    "synset": "n07614500",
+    "label": "ice cream"
+  },
+  {
+    "synset": "n07615774",
+    "label": "ice lolly"
+  },
+  {
+    "synset": "n07684084",
+    "label": "French loaf"
+  },
+  {
+    "synset": "n07693725",
+    "label": "bagel"
+  },
+  {
+    "synset": "n07695742",
+    "label": "pretzel"
+  },
+  {
+    "synset": "n07697313",
+    "label": "cheeseburger"
+  },
+  {
+    "synset": "n07697537",
+    "label": "hotdog"
+  },
+  {
+    "synset": "n07711569",
+    "label": "mashed potato"
+  },
+  {
+    "synset": "n07714571",
+    "label": "head cabbage"
+  },
+  {
+    "synset": "n07714990",
+    "label": "broccoli"
+  },
+  {
+    "synset": "n07715103",
+    "label": "cauliflower"
+  },
+  {
+    "synset": "n07716358",
+    "label": "zucchini"
+  },
+  {
+    "synset": "n07716906",
+    "label": "spaghetti squash"
+  },
+  {
+    "synset": "n07717410",
+    "label": "acorn squash"
+  },
+  {
+    "synset": "n07717556",
+    "label": "butternut squash"
+  },
+  {
+    "synset": "n07718472",
+    "label": "cucumber"
+  },
+  {
+    "synset": "n07718747",
+    "label": "artichoke"
+  },
+  {
+    "synset": "n07720875",
+    "label": "bell pepper"
+  },
+  {
+    "synset": "n07730033",
+    "label": "cardoon"
+  },
+  {
+    "synset": "n07734744",
+    "label": "mushroom"
+  },
+  {
+    "synset": "n07742313",
+    "label": "Granny Smith"
+  },
+  {
+    "synset": "n07745940",
+    "label": "strawberry"
+  },
+  {
+    "synset": "n07747607",
+    "label": "orange"
+  },
+  {
+    "synset": "n07749582",
+    "label": "lemon"
+  },
+  {
+    "synset": "n07753113",
+    "label": "fig"
+  },
+  {
+    "synset": "n07753275",
+    "label": "pineapple"
+  },
+  {
+    "synset": "n07753592",
+    "label": "banana"
+  },
+  {
+    "synset": "n07754684",
+    "label": "jackfruit"
+  },
+  {
+    "synset": "n07760859",
+    "label": "custard apple"
+  },
+  {
+    "synset": "n07768694",
+    "label": "pomegranate"
+  },
+  {
+    "synset": "n07802026",
+    "label": "hay"
+  },
+  {
+    "synset": "n07831146",
+    "label": "carbonara"
+  },
+  {
+    "synset": "n07836838",
+    "label": "chocolate sauce"
+  },
+  {
+    "synset": "n07860988",
+    "label": "dough"
+  },
+  {
+    "synset": "n07871810",
+    "label": "meat loaf"
+  },
+  {
+    "synset": "n07873807",
+    "label": "pizza"
+  },
+  {
+    "synset": "n07875152",
+    "label": "potpie"
+  },
+  {
+    "synset": "n07880968",
+    "label": "burrito"
+  },
+  {
+    "synset": "n07892512",
+    "label": "red wine"
+  },
+  {
+    "synset": "n07920052",
+    "label": "espresso"
+  },
+  {
+    "synset": "n07930864",
+    "label": "cup"
+  },
+  {
+    "synset": "n07932039",
+    "label": "eggnog"
+  },
+  {
+    "synset": "n09193705",
+    "label": "alp"
+  },
+  {
+    "synset": "n09229709",
+    "label": "bubble"
+  },
+  {
+    "synset": "n09246464",
+    "label": "cliff"
+  },
+  {
+    "synset": "n09256479",
+    "label": "coral reef"
+  },
+  {
+    "synset": "n09288635",
+    "label": "geyser"
+  },
+  {
+    "synset": "n09332890",
+    "label": "lakeside"
+  },
+  {
+    "synset": "n09399592",
+    "label": "promontory"
+  },
+  {
+    "synset": "n09421951",
+    "label": "sandbar"
+  },
+  {
+    "synset": "n09428293",
+    "label": "seashore"
+  },
+  {
+    "synset": "n09468604",
+    "label": "valley"
+  },
+  {
+    "synset": "n09472597",
+    "label": "volcano"
+  },
+  {
+    "synset": "n09835506",
+    "label": "ballplayer"
+  },
+  {
+    "synset": "n10148035",
+    "label": "groom"
+  },
+  {
+    "synset": "n10565667",
+    "label": "scuba diver"
+  },
+  {
+    "synset": "n11879895",
+    "label": "rapeseed"
+  },
+  {
+    "synset": "n11939491",
+    "label": "daisy"
+  },
+  {
+    "synset": "n12057211",
+    "label": "yellow lady's slipper"
+  },
+  {
+    "synset": "n12144580",
+    "label": "corn"
+  },
+  {
+    "synset": "n12267677",
+    "label": "acorn"
+  },
+  {
+    "synset": "n12620546",
+    "label": "hip"
+  },
+  {
+    "synset": "n12768682",
+    "label": "buckeye"
+  },
+  {
+    "synset": "n12985857",
+    "label": "coral fungus"
+  },
+  {
+    "synset": "n12998815",
+    "label": "agaric"
+  },
+  {
+    "synset": "n13037406",
+    "label": "gyromitra"
+  },
+  {
+    "synset": "n13040303",
+    "label": "stinkhorn"
+  },
+  {
+    "synset": "n13044778",
+    "label": "earthstar"
+  },
+  {
+    "synset": "n13052670",
+    "label": "hen-of-the-woods"
+  },
+  {
+    "synset": "n13054560",
+    "label": "bolete"
+  },
+  {
+    "synset": "n13133613",
+    "label": "ear"
+  },
+  {
+    "synset": "n15075141",
+    "label": "toilet tissue"
+  }
+]
