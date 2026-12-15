@@ -1,14 +1,15 @@
-# Gallry
+# Gallry v2
 
-Gallry is an offline gallery cleaner for Android and the web. Swipe through photos and videos, search with a local assistant, tag images on the device, and keep private files in a hidden encrypted vault. It uses no network.
+Gallry v2 is an offline gallery cleaner for Android and the web. Swipe through photos and videos, search with a local assistant, tag images on the device, and keep private files in a hidden encrypted vault. It uses no network.
 
-- Version: 1.0.0
-- Android package: `com.gallry.app` (versionCode 3)
-- Release APK: [`Gallry-1.0.0.apk`](./Gallry-1.0.0.apk) (about 11.7 MB), also attached to GitHub Releases
+- Version: 2.0.0
+- Android package: `com.gallry.app` (versionCode 4)
+- Release APK: [`Gallry-v2.0.0.apk`](./Gallry-v2.0.0.apk), also attached to GitHub Releases
 - Platforms: Android (Capacitor 8) and modern browsers (PWA)
 
 ## Table of contents
 
+- [Documentation](#documentation)
 - [Features](#features)
 - [Algorithms](#algorithms)
 - [Security model](#security-model)
@@ -21,6 +22,19 @@ Gallry is an offline gallery cleaner for Android and the web. Swipe through phot
 - [On-device AI model](#on-device-ai-model)
 - [Known limits](#known-limits)
 - [Backup and data](#backup-and-data)
+
+## Documentation
+
+This README gives the full overview. Each topic also has a deep-dive file:
+
+| File | What it covers |
+| --- | --- |
+| [`docs/ALGORITHMS.md`](./docs/ALGORITHMS.md) | Every algorithm in detail: random forest prediction (features, Gini impurity, tree building, bootstrap, voting, pseudocode, cost, limits), swipe physics, deck window, thumbnails, dHash duplicates and bursts, Ragie scoring and fuzzy search, vault crypto and lockout, AI preprocessing, native paging, caching, complexity table |
+| [`docs/ARCHITECTURE.md`](./docs/ARCHITECTURE.md) | Layers, modules, data flow, native plugin APIs, storage map, build pipeline, tests |
+| [`docs/SECURITY.md`](./docs/SECURITY.md) | Vault cryptography, lockout, auto-lock, screenshot blocking, Android hardening, web CSP, what is not protected |
+| [`docs/AI_MODEL.md`](./docs/AI_MODEL.md) | Model facts, tensor shapes, preprocessing, output decoding, thresholds, how to replace the model |
+| [`CHANGELOG.md`](./CHANGELOG.md) | Version history for v2.0.0 and v1.0.0 |
+| [`android/app/src/main/assets/README.md`](./android/app/src/main/assets/README.md) | Bundled model files and tensor interface |
 
 ## Features
 
@@ -187,21 +201,18 @@ Runs in a Web Worker, 50 images per batch.
 
 A small random forest trained on the user's own swipes.
 
-- Features (4):
-  1. file size in bytes
-  2. time difference from the previous card in milliseconds
-  3. hour of day (0–23)
-  4. video flag (0 or 1)
+- Features (4): file size in bytes, time difference from the previous card in ms, hour of day (0–23), video flag (0/1).
 - Labels: `TRASH` (swipe left) or `KEEP` (keep, star, vault).
-- Forest: 7 decision trees.
-- Each tree trains on a bootstrap sample (random picks with replacement).
-- Split search: tries every feature and every value in the sample, scores splits with Gini impurity, keeps the best split.
-- Stops at depth 5, 2 or fewer samples, or when a split cannot divide the data.
-- Leaf label: majority vote; ties go to KEEP.
-- Forest prediction: majority vote of the 7 trees; returns a probability.
-- The forest refits every 10 new swipes.
+- Forest: 7 decision trees. Each tree trains on a bootstrap sample drawn with replacement.
+- Each tree searches every feature and every sample value at each node and picks the split with the lowest weighted Gini impurity.
+- Stop rules: depth 5 (the root starts at depth 1, so at most 4 split levels), 2 or fewer samples, or a split that puts all rows on one side.
+- Leaf label: majority vote; an exact tie goes to `TRASH`.
+- Forest prediction: `TRASH` needs 4 or more of the 7 votes. The vote share is returned as `prob`.
+- The forest fits at start when the saved dataset has 5 or more rows, and refits every 10 new swipes.
 - The training set is saved in IndexedDB (`gallry_ml_dataset`).
-- The swipe card shows a "Suggested Trash" badge when the forest predicts trash.
+- The swipe card shows a "Suggested Trash" badge when the forest predicts `TRASH`. It is a hint only and never deletes a file.
+
+Full detail and pseudocode: [`docs/ALGORITHMS.md`](./docs/ALGORITHMS.md) section 1.
 
 ### 6. Ragie local search engine (`src/lib/ragEngine.ts`)
 
@@ -434,11 +445,13 @@ Outputs:
 
 - `android/app/build/outputs/apk/debug/Gallry.apk`
 - `android/app/build/outputs/apk/release/Gallry.apk`
-- Root copy: `Gallry-1.0.0.apk`
+- Root copy: `Gallry-v2.0.0.apk`
 
 App facts:
 
+- App name: Gallry v2
 - App ID: `com.gallry.app`
+- versionName 2.0.0, versionCode 4
 - minSdk 23, targetSdk 35, compileSdk 35
 - Only ARM libraries packed: `arm64-v8a`, `armeabi-v7a`
 - Release APK about 11.7 MB, signed with APK Signature Scheme v2, zipaligned
@@ -467,6 +480,7 @@ See `android/app/src/main/assets/README.md` for input and output details.
 
 - The vault PIN is 4 digits. PBKDF2 and the 5-try lockout slow guessing. Six digits or a passphrase would be stronger.
 - The recovery question is low entropy by nature. Use the encrypted vault backup for real recovery.
+- The random forest uses 4 simple metadata features and starts predicting after 5 samples. It repeats early habits and is a hint only.
 - The web build cannot delete files from disk. The Android build can.
 - The APK uses a local signing key, not a Play Store key.
 - The Content Security Policy allows inline scripts because the dev server needs them.

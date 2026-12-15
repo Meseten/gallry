@@ -1,7 +1,7 @@
 {
-  "name": "Gallry",
+  "name": "Gallry v2",
   "short_name": "Gallry",
-  "description": "Offline gallery cleaner with swipe gestures, on-device AI tags, local search, and a hidden encrypted vault.",
+  "description": "Gallry v2 - offline gallery cleaner with swipe gestures, on-device AI tags, random forest swipe prediction, local search, and a hidden encrypted vault.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#09090b",

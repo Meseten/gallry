@@ -1579,7 +1579,7 @@ export default function App() {
               </button>
             )}
 
-            <p className="text-center text-[10px] text-textMuted">Gallry v1.0.0</p>
+            <p className="text-center text-[10px] text-textMuted">Gallry v2.0.0</p>
             <input ref={backupImportRef} type="file" accept="application/json" className="hidden" onChange={handleVaultImport} aria-hidden="true" tabIndex={-1} />
             <input ref={settingsImportRef} type="file" accept="application/json" className="hidden" onChange={handleSettingsImport} aria-hidden="true" tabIndex={-1} />
           </div>
